@@ -62,6 +62,8 @@ jobs:
       - name: Backup, restore and compare every row (scripts/db/restore_drill.sh)
         run: bash ../scripts/db/restore_drill.sh
         env:
+          # Use the service's matching pg_dump and pg_restore even when the runner upgrades.
+          PG_EXEC: docker exec -i ${{ job.services.postgres.id }}
           PG_ADMIN_URL: postgresql://postgres:postgres@localhost:5432/postgres
 
   claims:
