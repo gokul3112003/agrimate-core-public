@@ -1,0 +1,80 @@
+{
+  "config": {
+    "engine": "rapidocr",
+    "image": "synthetic-card-3-p2o5.jpg",
+    "image_size": [
+      1038,
+      1042
+    ],
+    "models": {
+      "engine": "rapidocr",
+      "models": {
+        "PP-OCRv6_det_small.onnx": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f",
+        "PP-OCRv6_rec_small.onnx": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884",
+        "ch_ppocr_mobile_v2.0_cls_mobile.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c"
+      },
+      "version": "3.10.0"
+    },
+    "threads": 4,
+    "windows_power_throttling": "off"
+  },
+  "date": "2026-12-12",
+  "host": {
+    "cpu_model": "12th Gen Intel(R) Core(TM) i5-12450H",
+    "git_sha": "615573e7f571e4378b9b6ed043bdcc52295306c5",
+    "hostname": "benchmark-host",
+    "in_container": false,
+    "kernel": "10.0.26300",
+    "logical_cpus": 12,
+    "onnxruntime": "1.32.0",
+    "os": "Windows",
+    "python": "3.14.6",
+    "ram_gib": 31.71,
+    "wsl": false
+  },
+  "metrics": {
+    "end_to_end": {
+      "max_ms": 4558.7439,
+      "mean_ms": 3034.4246,
+      "min_ms": 2517.4938,
+      "n": 300,
+      "p50_ms": 2921.3589,
+      "p95_ms": 3884.9795,
+      "p99_ms": 4272.4396
+    },
+    "max_rss_mib": 693.4,
+    "ocr": {
+      "max_ms": 6118.8056,
+      "mean_ms": 2930.9124,
+      "min_ms": 2424.8711,
+      "n": 300,
+      "p50_ms": 2687.741,
+      "p95_ms": 4107.5182,
+      "p99_ms": 5493.1962
+    },
+    "parse": {
+      "max_ms": 12.1003,
+      "mean_ms": 7.7778,
+      "min_ms": 6.6021,
+      "n": 300,
+      "p50_ms": 7.6374,
+      "p95_ms": 9.1197,
+      "p99_ms": 10.8822
+    },
+    "preprocess": {
+      "max_ms": 121.7939,
+      "mean_ms": 59.9797,
+      "min_ms": 51.1501,
+      "n": 300,
+      "p50_ms": 58.4904,
+      "p95_ms": 69.2562,
+      "p99_ms": 83.6721
+    }
+  },
+  "protocol": {
+    "headline": "p95",
+    "min_runs": 300,
+    "warmup": 30
+  },
+  "what": "reader-rapidocr-t4"
+}

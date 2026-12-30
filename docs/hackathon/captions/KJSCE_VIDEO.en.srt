@@ -1,0 +1,454 @@
+1
+00:00:00,000 --> 00:00:06,604
+A rice farmer in Tamil Nadu receives a
+Soil Health Card with nutrient values.
+
+2
+00:00:06,604 --> 00:00:14,151
+At the fertilizer counter, the question is
+how many bags to buy for their own field.
+
+3
+00:00:14,151 --> 00:00:18,868
+AGRIMATE connects those steps: read the
+values, check the units,
+
+4
+00:00:18,868 --> 00:00:21,698
+and show a source-linked bag plan.
+
+5
+00:00:21,698 --> 00:00:25,000
+When a value is unclear, it asks.
+
+6
+00:00:25,000 --> 00:00:28,333
+This is the labelled demo sign-in.
+
+7
+00:00:28,333 --> 00:00:30,556
+It sends no SMS.
+
+8
+00:00:30,556 --> 00:00:35,000
+We are showing the existing prototype in a
+
+9
+00:00:35,000 --> 00:00:39,444
+phone-width browser connected to services
+on this laptop.
+
+10
+00:00:39,444 --> 00:00:45,000
+This demonstration uses generated
+examples, not a farmer's personal card.
+
+11
+00:00:45,000 --> 00:00:47,143
+This is a synthetic card.
+
+12
+00:00:47,143 --> 00:00:52,714
+Phosphorus is printed as P two O five, so
+the unit conversion matters.
+
+13
+00:00:52,714 --> 00:00:58,714
+The reader straightens the image and pairs
+each label with a value and unit.
+
+14
+00:00:58,714 --> 00:01:01,714
+For one acre of this rice profile,
+
+15
+00:01:01,714 --> 00:01:06,000
+the existing demo gives about one bag of
+DAP and
+
+16
+00:01:06,000 --> 00:01:10,286
+about two point eight bags of urea, with
+no potash.
+
+17
+00:01:10,286 --> 00:01:15,000
+Notice the warnings: the soil value and
+calculated dose need attention.
+
+18
+00:01:15,000 --> 00:01:18,000
+The plan prints its source and page.
+
+19
+00:01:18,000 --> 00:01:21,000
+Here is how each field was read.
+
+20
+00:01:21,000 --> 00:01:25,286
+The synthetic card gives us known labels
+to check against;
+
+21
+00:01:25,286 --> 00:01:30,000
+it does not tell us how this performs on
+real cards.
+
+22
+00:01:30,000 --> 00:01:34,667
+This is another synthetic card, with a
+stain over potassium.
+
+23
+00:01:34,667 --> 00:01:39,333
+OCR can read through a translucent smudge
+with high confidence,
+
+24
+00:01:39,333 --> 00:01:43,533
+or return only the digits it can still
+see.
+
+25
+00:01:43,533 --> 00:01:46,800
+A confident number can still be wrong.
+
+26
+00:01:46,800 --> 00:01:49,600
+Here AGRIMATE reads nitrogen and
+phosphorus,
+
+27
+00:01:49,600 --> 00:01:52,867
+leaves potassium empty and gives no doses.
+
+28
+00:01:52,867 --> 00:01:54,733
+It asks for potassium.
+
+29
+00:01:54,733 --> 00:01:58,933
+We pause here because this is the key
+behaviour.
+
+30
+00:01:58,933 --> 00:02:04,533
+Now the demonstrator enters the labelled
+fixture value, two hundred and seventeen,
+
+31
+00:02:04,533 --> 00:02:05,533
+and continues.
+
+32
+00:02:05,533 --> 00:02:06,933
+The plan follows.
+
+33
+00:02:06,933 --> 00:02:11,600
+That typed answer is supplied by us for
+the demonstration;
+
+34
+00:02:11,600 --> 00:02:15,800
+the reader did not recover it from the
+stain.
+
+35
+00:02:15,800 --> 00:02:20,000
+In actual use, an unclear value would need
+confirmation.
+
+36
+00:02:20,000 --> 00:02:25,405
+This synthetic card label also covers our
+generated receipt fixture.
+
+37
+00:02:25,405 --> 00:02:28,649
+It is not a soil report.
+
+38
+00:02:28,649 --> 00:02:32,973
+The application refuses it and produces no
+plan.
+
+39
+00:02:32,973 --> 00:02:40,000
+Recognising that the input is unsuitable
+matters as much as returning an answer.
+
+40
+00:02:40,000 --> 00:02:44,348
+On the laptop, five of five fixed-card
+demo runs passed,
+
+41
+00:02:44,348 --> 00:02:46,522
+with seventeen checks per run.
+
+42
+00:02:46,522 --> 00:02:49,565
+The browser gate saw no outside requests.
+
+43
+00:02:49,565 --> 00:02:52,609
+That gate did not inspect container
+traffic,
+
+44
+00:02:52,609 --> 00:02:55,652
+and these runs predated the telemetry fix.
+
+45
+00:02:55,652 --> 00:02:58,696
+These are repeatability checks on
+synthetic examples,
+
+46
+00:02:58,696 --> 00:03:00,000
+not real-card accuracy.
+
+47
+00:03:00,000 --> 00:03:03,303
+The reader method follows our
+offline-reader design record.
+
+48
+00:03:03,303 --> 00:03:05,780
+OpenCV decodes and straightens the image.
+
+49
+00:03:05,780 --> 00:03:10,321
+RapidOCR runs text detection and
+recognition on the CPU, producing boxes,
+
+50
+00:03:10,321 --> 00:03:11,560
+words and confidence.
+
+51
+00:03:11,560 --> 00:03:16,101
+A parser anchors on parameter labels
+rather than fixed page coordinates.
+
+52
+00:03:16,101 --> 00:03:18,578
+It pairs values with their units,
+
+53
+00:03:18,578 --> 00:03:22,706
+checks for ambiguity and compares against
+printed ratings where available.
+
+54
+00:03:22,706 --> 00:03:26,009
+Later checks examine paper and ink around
+the
+
+55
+00:03:26,009 --> 00:03:29,725
+value because confidence alone missed
+smudges in our tests.
+
+56
+00:03:29,725 --> 00:03:31,376
+Uncertain fields become questions.
+
+57
+00:03:31,376 --> 00:03:33,440
+The models load from disk.
+
+58
+00:03:33,440 --> 00:03:35,917
+The command-line reader and planner can
+
+59
+00:03:35,917 --> 00:03:38,807
+run with container networking disabled
+after installation.
+
+60
+00:03:38,807 --> 00:03:42,110
+The browser interface still needs its
+local services;
+
+61
+00:03:42,110 --> 00:03:45,000
+this is not an offline phone application.
+
+62
+00:03:45,000 --> 00:03:47,571
+The dose engine is deterministic
+arithmetic
+
+63
+00:03:47,571 --> 00:03:50,143
+using published TNAU soil-test
+crop-response equations.
+
+64
+00:03:50,143 --> 00:03:52,714
+It converts units before combining the
+
+65
+00:03:52,714 --> 00:03:55,286
+yield target with available soil
+nutrients.
+
+66
+00:03:55,286 --> 00:03:59,143
+Product composition translates nutrient
+requirements into kilograms and bags.
+
+67
+00:03:59,143 --> 00:04:02,143
+Missing, unreadable or implausible inputs
+trigger questions.
+
+68
+00:04:02,143 --> 00:04:06,000
+A target above the tested range blocks the
+plan;
+
+69
+00:04:06,000 --> 00:04:09,429
+soil values outside the tested range
+produce warnings.
+
+70
+00:04:09,429 --> 00:04:15,429
+Profiles cite their source pages and need
+printed worked rows to check the units.
+
+71
+00:04:15,429 --> 00:04:18,857
+The plan assumes no farmyard or green
+manure,
+
+72
+00:04:18,857 --> 00:04:24,429
+and asks the user to consult an
+agriculture officer or KVK before buying.
+
+73
+00:04:24,429 --> 00:04:26,571
+We are applying published equations,
+
+74
+00:04:26,571 --> 00:04:30,000
+not claiming to invent or agronomically
+validate them.
+
+75
+00:04:30,000 --> 00:04:33,252
+All cards in this demonstration are
+synthetic.
+
+76
+00:04:33,252 --> 00:04:37,898
+No farmer has used this prototype in a
+field test,
+
+77
+00:04:37,898 --> 00:04:41,150
+and real-card accuracy has not been
+measured.
+
+78
+00:04:41,150 --> 00:04:46,724
+Our stress testing still found a wrong
+read under a painted smudge.
+
+79
+00:04:46,724 --> 00:04:51,370
+We have not measured comprehension,
+fertilizer savings or yield changes.
+
+80
+00:04:51,370 --> 00:04:53,693
+Consent, removal of personal information,
+
+81
+00:04:53,693 --> 00:04:58,803
+independent labelling and held-out scoring
+are required for the real-card evaluation.
+
+82
+00:04:58,803 --> 00:05:00,197
+For the event,
+
+83
+00:05:00,197 --> 00:05:04,843
+we propose three additions: thread-setting
+comparisons to investigate laptop timing
+
+84
+00:05:04,843 --> 00:05:05,843
+variability,
+
+85
+00:05:05,843 --> 00:05:10,953
+a view comparing a typed printed
+recommendation with the engine output,
+
+86
+00:05:10,953 --> 00:05:13,740
+and a printable Tamil counter-plan
+prototype.
+
+87
+00:05:13,740 --> 00:05:15,598
+Language review remains pending.
+
+88
+00:05:15,598 --> 00:05:19,780
+The reader, equations, sign-in and
+recorded demo already exist.
+
+89
+00:05:19,780 --> 00:05:22,567
+We will disclose that prior work.
+
+90
+00:05:22,567 --> 00:05:26,748
+Real-card collection and agronomic field
+validation are future work,
+
+91
+00:05:26,748 --> 00:05:30,000
+not outcomes promised from a short build.
+
+92
+00:05:30,000 --> 00:05:36,500
+Our hypothesis is that a source-linked bag
+plan, with visible questions and warnings,
+
+93
+00:05:36,500 --> 00:05:40,500
+can help people translate soil values into
+a
+
+94
+00:05:40,500 --> 00:05:44,500
+purchase they can review with an
+agriculture officer.
+
+95
+00:05:44,500 --> 00:05:48,000
+That needs testing with farmers and
+agronomists.
+
+96
+00:05:48,000 --> 00:05:54,000
+We are seeking an FPO or KVK evaluation
+partner in Tamil Nadu.
+
+97
+00:05:54,000 --> 00:05:59,000
+AGRIMATE's next milestone is evidence from
+real cards and people.
+
+98
+00:05:59,000 --> 00:06:00,000
+Thank you.

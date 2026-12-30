@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agrimate Soil Plan</title>
+<style>
+/* Offline-safe: system fonts only, no external requests. */
+:root {
+  --bg: #f3f6f1; --surface: #ffffff; --ink: #1d2a1f; --muted: #5c6b5e; --line: #d6dfd3;
+  --accent: #2f6b3a; --accent-ink: #ffffff; --accent-soft: #e2efe0;
+  --warn: #8a5300; --warn-soft: #fbf0d9; --bad: #a3271f; --bad-soft: #fbe5e2;
+  --font: system-ui, -apple-system, "Segoe UI", "Noto Sans", "Noto Sans Tamil", "Noto Sans Devanagari", sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111712; --surface: #19211a; --ink: #e4ece2; --muted: #9db09f; --line: #2c3a2e;
+    --accent: #7fc48b; --accent-ink: #0f1a11; --accent-soft: #203223;
+    --warn: #f0b860; --warn-soft: #33270f; --bad: #ff8f85; --bad-soft: #3a1714; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--font);
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 32px max(16px, env(safe-area-inset-left)); }
+main { max-width: 40rem; margin: 0 auto; display: grid; gap: 1.25rem; }
+header { display: flex; flex-wrap: wrap; gap: .75rem; align-items: baseline; justify-content: space-between; }
+h1 { font-size: 1.4rem; margin: 0; letter-spacing: -0.01em; }
+.sub { color: var(--muted); margin: .2rem 0 0; font-size: .95rem; }
+.langs { display: flex; gap: .3rem; }
+.langs button { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: .25rem .7rem; font: inherit; font-size: .85rem; cursor: pointer; }
+.langs button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem; display: grid; gap: .9rem; }
+label { display: grid; gap: .3rem; font-weight: 600; font-size: .95rem; }
+.hint { font-weight: 400; color: var(--muted); font-size: .85rem; }
+input, select { font: inherit; padding: .55rem .6rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); width: 100%; }
+input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.row3 { display: grid; grid-template-columns: 2fr 1fr; gap: .5rem; }
+@media (max-width: 420px) { .row { grid-template-columns: 1fr; } }
+.primary { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 10px; padding: .8rem 1rem; font: inherit; font-weight: 700; cursor: pointer; }
+.primary[disabled] { opacity: .6; cursor: progress; }
+.linkish { background: none; border: 0; color: var(--accent); font: inherit; text-decoration: underline; cursor: pointer; padding: 0; justify-self: start; }
+.callout { border-radius: 10px; padding: .8rem .9rem; }
+.callout.warn { background: var(--warn-soft); color: var(--warn); }
+.callout.bad { background: var(--bad-soft); color: var(--bad); }
+.callout.ok { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.q { display: grid; gap: .4rem; padding: .7rem 0; border-top: 1px solid var(--line); }
+.q:first-of-type { border-top: 0; }
+.products { display: grid; gap: .6rem; }
+.product { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: .3rem 1rem; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: 10px; }
+.product .name { font-weight: 700; font-size: 1.05rem; }
+.product .kg { font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
+.product .bags { grid-column: 1 / -1; color: var(--muted); font-size: .9rem; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: .4rem .3rem; border-top: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; border-top: 0; }
+.chip { display: inline-block; padding: .05rem .5rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: .8rem; font-weight: 600; }
+.demo { display: inline-block; background: var(--warn-soft); color: var(--warn); border-radius: 6px; padding: .1rem .5rem; font-size: .8rem; font-weight: 700; }
+ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .35rem; }
+.small { font-size: .82rem; color: var(--muted); }
+code { font-family: var(--mono); font-size: .85em; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1 data-i18n="title">Soil report → fertilizer plan</h1>
+      <p class="sub" data-i18n="subtitle">Photograph your Soil Health Card or lab report. Tamil Nadu rice, TNAU equations.</p>
+    </div>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ta" aria-pressed="false">தமிழ்</button>
+      <button type="button" data-lang="hi" aria-pressed="false">हिंदी</button>
+    </div>
+  </header>
+
+  <form id="form" class="card" novalidate>
+    <label id="photo-wrap"><span data-i18n="photo">Report photo or PDF</span>
+      <input id="file" name="file" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" capture="environment">
+    </label>
+    <button type="button" class="linkish" id="toggle-typed" data-i18n="typeInstead">Type the values instead</button>
+    <div id="typed" hidden>
+      <div class="row">
+        <label>N <span class="hint">kg/ha</span><input id="tn" type="number" inputmode="decimal" min="0" step="any"></label>
+        <label>P <span class="hint">kg/ha</span><input id="tp" type="number" inputmode="decimal" min="0" step="any"></label>
+      </div>
+      <div class="row">
+        <label>K <span class="hint">kg/ha</span><input id="tk" type="number" inputmode="decimal" min="0" step="any"></label>
+        <label><span data-i18n="pForm">P and K printed as</span>
+          <select id="tform"><option value="elemental">P, K</option><option value="oxide">P₂O₅, K₂O</option></select>
+        </label>
+      </div>
+    </div>
+    <label><span data-i18n="profile">Soil type and season</span>
+      <select id="profile" required></select>
+    </label>
+    <div class="row">
+      <label><span data-i18n="target">Yield target</span> <span class="hint">q/ha</span>
+        <input id="target" type="number" inputmode="decimal" min="1" step="any">
+      </label>
+      <label><span data-i18n="area">Field size</span>
+        <div class="row3">
+          <input id="area" type="number" inputmode="decimal" min="0.01" step="any" value="1">
+          <select id="area-unit"><option value="acre">acre</option><option value="cent">cent</option><option value="ha">ha</option></select>
+        </div>
+      </label>
+    </div>
+    <button class="primary" id="submit" type="submit" data-i18n="submit">Get fertilizer plan</button>
+  </form>
+
+  <section id="out" class="card" hidden aria-live="polite"></section>
+</main>
+
+<script>
+const UI = {
+  en: { title: "Soil report → fertilizer plan", subtitle: "Photograph your Soil Health Card or lab report. Tamil Nadu rice, TNAU equations.",
+        photo: "Report photo or PDF", typeInstead: "Type the values instead", usePhoto: "Use a photo instead", pForm: "P and K printed as",
+        profile: "Soil type and season", target: "Yield target", area: "Field size", submit: "Get fertilizer plan", working: "Reading the report…",
+        needs: n => `I need ${n} answer${n > 1 ? "s" : ""} before I calculate. I won't guess a value.`, cont: "Continue",
+        confirm: "The value on the report is correct", read: "Read from your report", notPrinted: "not on report", unreadable: "unreadable",
+        doses: "Nutrients per hectare", minimum: "minimum", ratings: "Soil fertility", notes: "Check before applying", demo: "DEMO — sample report, not your photo",
+        source: "Source", nothing: "Add a photo, or type N, P and K.", page: "page" },
+  ta: { title: "மண் அறிக்கை → உரத் திட்டம்", subtitle: "உங்கள் மண் வள அட்டை அல்லது ஆய்வக அறிக்கையைப் புகைப்படம் எடுக்கவும். தமிழ்நாடு நெல், TNAU சமன்பாடுகள்.",
+        photo: "அறிக்கை புகைப்படம் அல்லது PDF", typeInstead: "அளவுகளைத் தட்டச்சு செய்யவும்", usePhoto: "புகைப்படம் பயன்படுத்தவும்", pForm: "P, K அச்சிடப்பட்ட வடிவம்",
+        profile: "மண் வகை மற்றும் பருவம்", target: "மகசூல் இலக்கு", area: "நிலப் பரப்பு", submit: "உரத் திட்டம் பெறுக", working: "அறிக்கையைப் படிக்கிறது…",
+        needs: n => `கணக்கிடும் முன் ${n} பதில்கள் தேவை. எந்த அளவையும் ஊகிக்க மாட்டேன்.`, cont: "தொடரவும்",
+        confirm: "அறிக்கையில் உள்ள அளவு சரியானது", read: "உங்கள் அறிக்கையிலிருந்து படித்தவை", notPrinted: "அறிக்கையில் இல்லை", unreadable: "தெளிவில்லை",
+        doses: "ஹெக்டேருக்கான சத்துக்கள்", minimum: "குறைந்தபட்சம்", ratings: "மண் வளம்", notes: "இடுவதற்கு முன் சரிபார்க்கவும்", demo: "டெமோ — மாதிரி அறிக்கை",
+        source: "ஆதாரம்", nothing: "புகைப்படம் சேர்க்கவும், அல்லது N, P, K உள்ளிடவும்.", page: "பக்கம்" },
+  hi: { title: "मृदा रिपोर्ट → खाद योजना", subtitle: "अपने मृदा स्वास्थ्य कार्ड या लैब रिपोर्ट की फ़ोटो लें। तमिलनाडु धान, TNAU समीकरण।",
+        photo: "रिपोर्ट की फ़ोटो या PDF", typeInstead: "मान टाइप करें", usePhoto: "फ़ोटो का उपयोग करें", pForm: "P और K किस रूप में छपे हैं",
+        profile: "मिट्टी का प्रकार और मौसम", target: "उपज लक्ष्य", area: "खेत का आकार", submit: "खाद योजना पाएँ", working: "रिपोर्ट पढ़ी जा रही है…",
+        needs: n => `गणना से पहले ${n} जवाब चाहिए। मैं कोई मान अनुमान से नहीं भरूँगा।`, cont: "आगे बढ़ें",
+        confirm: "रिपोर्ट पर दिया मान सही है", read: "आपकी रिपोर्ट से पढ़ा गया", notPrinted: "रिपोर्ट में नहीं", unreadable: "पढ़ा नहीं गया",
+        doses: "प्रति हेक्टेयर पोषक तत्व", minimum: "न्यूनतम", ratings: "मृदा उर्वरता", notes: "डालने से पहले जाँचें", demo: "डेमो — नमूना रिपोर्ट",
+        source: "स्रोत", nothing: "फ़ोटो जोड़ें, या N, P, K दर्ज करें।", page: "पृष्ठ" },
+};
+const NUTRIENT_KEYS = { nitrogen: "N", phosphorus: "P", potassium: "K" };
+const BASES = { phosphorus: [["P", "P"], ["P2O5", "P₂O₅"]], potassium: [["K", "K"], ["K2O", "K₂O"]] };
+let lang = "en", typedMode = false, profiles = [], last = null;   // last = previous response, for follow-up answers
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function applyLang(next) {
+  lang = next;
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  document.querySelectorAll("[data-i18n]").forEach(el => { const v = UI[lang][el.dataset.i18n]; if (typeof v === "string") el.textContent = v; });
+  $("toggle-typed").textContent = typedMode ? UI[lang].usePhoto : UI[lang].typeInstead;
+  // Re-ask the server in the new language. It reuses what was already read,
+  // so the photo is never sent to the reader twice.
+  if (last) send();
+}
+document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+
+$("toggle-typed").addEventListener("click", () => {
+  typedMode = !typedMode;
+  $("typed").hidden = !typedMode; $("photo-wrap").hidden = typedMode;
+  applyLang(lang);
+});
+
+async function loadProfiles() {
+  const r = await fetch("/api/soil-plan/profiles");
+  profiles = await r.json();
+  $("profile").innerHTML = profiles.map(p =>
+    `<option value="${esc(p.id)}">${esc(p.soil)} — ${esc(p.season)} (${esc(p.districts.slice(0, 3).join(", "))}${p.districts.length > 3 ? "…" : ""})</option>`).join("");
+  syncTarget();
+}
+function syncTarget() {
+  const p = profiles.find(x => x.id === $("profile").value);
+  if (p) { $("target").placeholder = p.target_q_ha; $("target").max = p.target_q_ha; }
+}
+$("profile").addEventListener("change", syncTarget);
+
+function typedValues() {
+  const oxide = $("tform").value === "oxide", vals = {};
+  // An empty P or K box still says how the card prints it: the service then asks for P2O5, not P.
+  const add = (field, id, label) => {
+    const v = parseFloat($(id).value);
+    if (!Number.isNaN(v)) vals[field] = { value: v, unit: "kg/ha", label };
+    else if (field !== "nitrogen") vals[field] = { value: null, label };
+  };
+  add("nitrogen", "tn", "N");
+  add("phosphorus", "tp", oxide ? "P2O5" : "P");
+  add("potassium", "tk", oxide ? "K2O" : "K");
+  return vals;
+}
+
+async function send({ answers = {} } = {}) {
+  const fd = new FormData();
+  fd.set("profile_id", $("profile").value);
+  fd.set("area", $("area").value || "1");
+  fd.set("area_unit", $("area-unit").value);
+  fd.set("lang", lang);
+  if ($("target").value) fd.set("target_q_ha", $("target").value);
+  let values = typedMode ? typedValues() : {};
+  if (last && last.extraction) { fd.set("extraction", JSON.stringify(last.extraction)); fd.set("demo", String(!!last.demo)); }
+  else if (!typedMode && $("file").files[0]) fd.set("file", $("file").files[0]);
+  // Same rules as frontend/src/lib/soilPlan.ts mergeValues: an answer keeps the label of the value it corrects,
+  // and an empty box never replaces a value.
+  const merged = {};
+  for (const source of [last ? last._typed || {} : {}, values, answers])
+    for (const [k, v] of Object.entries(source)) {
+      if (v.value === null) merged[k] ??= v;
+      else merged[k] = { ...v, label: v.label ?? merged[k]?.label };
+    }
+  values = merged;
+  if (Object.values(values).some(v => v.value !== null)) fd.set("values", JSON.stringify(values));
+  if (!fd.has("file") && !fd.has("extraction") && !fd.has("values")) { showError(UI[lang].nothing); return; }
+
+  $("submit").disabled = true; $("submit").textContent = UI[lang].working;
+  try {
+    const r = await fetch("/api/soil-plan", { method: "POST", body: fd });
+    const body = await r.json();
+    if (!r.ok) { showError(typeof body.detail === "string" ? body.detail : JSON.stringify(body.detail)); return; }
+    body._typed = values;
+    last = body;
+    render(body);
+  } catch (e) { showError(String(e)); }
+  finally { $("submit").disabled = false; $("submit").textContent = UI[lang].submit; }
+}
+
+$("form").addEventListener("submit", e => { e.preventDefault(); last = null; send(); });
+$("file").addEventListener("change", () => { last = null; });
+
+function showError(msg) {
+  const out = $("out"); out.hidden = false;
+  out.innerHTML = `<div class="callout bad">${esc(msg)}</div>`;
+}
+
+function readBack(ex) {
+  if (!ex) return "";
+  const rows = ["nitrogen", "phosphorus", "potassium", "ph", "organic_carbon", "ec"].map(k => {
+    const v = ex[k]; if (!v) return "";
+    const shown = v.value === null ? (v.legible ? UI[lang].notPrinted : `<strong>${UI[lang].unreadable}</strong>`) : `${esc(v.value)} ${esc(v.unit || "")}`;
+    return `<tr><td>${esc(v.printed_label || k)}</td><td>${shown}</td></tr>`;
+  }).join("");
+  return `<details><summary class="small">${UI[lang].read}${ex.issuer ? " · " + esc(ex.issuer) : ""}</summary><table>${rows}</table></details>`;
+}
+
+function render(res) {
+  const out = $("out"); out.hidden = false;
+  const demo = res.demo ? `<span class="demo">${UI[lang].demo}</span>` : "";
+  if (res.status === "rejected") {
+    out.innerHTML = `${demo}<div class="callout bad">${res.questions.map(q => esc(q.message)).join("<br>")}</div>`;
+    return;
+  }
+  if (res.status === "needs_input") {
+    const qs = res.questions.map((q, i) => {
+      const nutrient = q.field in NUTRIENT_KEYS;
+      const bases = BASES[q.field];   // P or P2O5, K or K2O: open when the card does not settle it
+      const open = bases && !bases.some(([b]) => b === q.basis);
+      return `<div class="q"><div>${esc(q.message)}</div>${nutrient ? `
+        <div class="row3"${bases ? ` style="grid-template-columns: 1.3fr 1.4fr 1fr"` : ""}><input id="a${i}" data-field="${esc(q.field)}" type="number" inputmode="decimal" min="0" step="any" aria-label="${esc(q.field)}" value="${esc(q.value ?? "")}">
+        ${bases ? `<select id="b${i}" aria-label="${esc(q.field)} printed as">${open ? `<option value="">${bases.map(([, text]) => text).join(" / ")}?</option>` : ""}${bases.map(([b, text]) =>
+          `<option value="${b}"${b === q.basis ? " selected" : ""}>${text}</option>`).join("")}</select>` : ""}
+        <select id="u${i}" aria-label="${esc(q.field)} unit">${q.unit ? "" : `<option value="">?</option>`}${["kg/ha", "ppm", "kg/acre"].map(u =>
+          `<option${u === q.unit ? " selected" : ""}>${u}</option>`).join("")}</select></div>
+        ${q.reason === "implausible" ? `<label class="hint"><input id="c${i}" type="checkbox" style="width:auto"> ${UI[lang].confirm}</label>` : ""}` : ""}</div>`;
+    }).join("");
+    out.innerHTML = `${demo}<div class="callout warn">${UI[lang].needs(res.questions.length)}</div>${qs}
+      <button class="primary" id="answer" type="button">${UI[lang].cont}</button>${readBack(res.extraction)}`;
+    $("answer").addEventListener("click", () => {
+      const answers = {};
+      let choose = null;
+      res.questions.forEach((q, i) => {
+        const input = $(`a${i}`); if (!input) return;
+        const v = parseFloat(input.value); if (Number.isNaN(v)) return;
+        const basis = $(`b${i}`);
+        const empty = [basis, $(`u${i}`)].find(s => s && !s.value);
+        if (empty) { choose ??= empty; return; }   // never assume a unit, or P for P2O5
+        answers[q.field] = { value: v, unit: $(`u${i}`).value, confirmed: !!($(`c${i}`) && $(`c${i}`).checked), ...(basis ? { label: basis.value } : {}) };
+      });
+      if (choose) { choose.focus(); choose.style.outline = "3px solid #b45309"; return; }
+      send({ answers });
+    });
+    return;
+  }
+  const p = res.plan;
+  const products = p.products.map(x => `<div class="product"><span class="name">${esc(x.name)}</span>
+      <span class="kg">${esc(x.kg)} kg</span><span class="bags">≈ ${esc(x.bags)} × ${esc(x.bag_kg)} kg</span></div>`).join("");
+  const doses = p.doses.map(d => `<tr><td>${esc(d.nutrient)}</td><td>${esc(d.kg_per_ha)} kg/ha ${d.floored ? `<span class="chip">${UI[lang].minimum}</span>` : ""}</td></tr>`).join("");
+  const ratings = Object.entries(p.ratings).map(([k, v]) => `<span class="chip">${NUTRIENT_KEYS[k]}: ${esc(v)}</span>`).join(" ");
+  const notes = p.warnings.length ? `<div class="callout warn"><strong>${UI[lang].notes}</strong><ul>${p.warnings.map(w => `<li>${esc(w)}</li>`).join("")}</ul></div>` : "";
+  out.innerHTML = `${demo}<div class="callout ok">${esc(p.summary)}</div><div class="products">${products}</div>${notes}
+    <div><div class="small">${UI[lang].ratings}</div>${ratings}</div>
+    <table><thead><tr><th colspan="2">${UI[lang].doses}</th></tr></thead><tbody>${doses}</tbody></table>
+    ${readBack(res.extraction)}
+    <p class="small">${esc(p.disclaimer)}<br>${UI[lang].source}: <a href="${esc(p.source_url)}" target="_blank" rel="noopener">${esc(p.source)}</a>, ${UI[lang].page} ${esc(p.source_page)}</p>`;
+}
+
+loadProfiles().catch(e => showError(String(e)));
+</script>
+</body>
+</html>

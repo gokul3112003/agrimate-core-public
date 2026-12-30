@@ -1,0 +1,5 @@
+{"allowed_uses": ["evaluation"], "collector": "synthetic-collector", "consent_given": "yes", "date": "2026-12-10", "id": "stand-in-1", "sha256": "db68cfc74b761fa419d37af2d5960cdf4babda409aba274389207271856a058a"}
+{"allowed_uses": ["evaluation"], "collector": "synthetic-collector", "consent_given": "yes", "date": "2026-12-10", "id": "stand-in-2", "sha256": "1034bd40edfd012d950751fcfbb172a0843d7ffcee14634a09f84f2db5cc38d1"}
+{"allowed_uses": ["evaluation"], "collector": "synthetic-collector", "consent_given": "yes", "date": "2026-12-10", "id": "stand-in-3", "sha256": "ded4dcf60a88820d064d336f61db836e7fa25934b10861fea700b4ccf36b9531"}
+{"allowed_uses": ["evaluation"], "collector": "synthetic-collector", "consent_given": "yes", "date": "2026-12-10", "id": "stand-in-4", "sha256": "67797b6a5686445f2692f3fe326bea4c4dad286aa9d15d1dc4406cb2ea411439"}
+{"allowed_uses": ["evaluation"], "collector": "synthetic-collector", "consent_given": "no", "date": "2026-12-10", "id": "stand-in-5", "sha256": "f2e0ca08cd1d17c308365e1ddd39326bd73b4f43c7147c68fa1df3e5fb061b2b"}

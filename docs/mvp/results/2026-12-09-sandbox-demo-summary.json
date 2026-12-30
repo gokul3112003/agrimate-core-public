@@ -1,0 +1,72 @@
+{
+  "runs": 5,
+  "passed": 5,
+  "blocked_requests": 0,
+  "seconds_per_run": [
+    32.3,
+    32.8,
+    32.7,
+    32.8,
+    32.2
+  ],
+  "reader_total_ms": [
+    {
+      "clean": 2627.8,
+      "stain": 2457.1,
+      "receipt": 1209.1
+    },
+    {
+      "clean": 2876.5,
+      "stain": 2414.0,
+      "receipt": 1375.0
+    },
+    {
+      "clean": 3155.2,
+      "stain": 2318.9,
+      "receipt": 1221.4
+    },
+    {
+      "clean": 2809.7,
+      "stain": 2517.5,
+      "receipt": 1238.4
+    },
+    {
+      "clean": 2578.3,
+      "stain": 2244.4,
+      "receipt": 1351.0
+    }
+  ],
+  "plan_wall_ms": [
+    {
+      "clean": 3277,
+      "stain": 2509,
+      "stain_answer": 35,
+      "receipt": 1262
+    },
+    {
+      "clean": 3486,
+      "stain": 2476,
+      "stain_answer": 50,
+      "receipt": 1430
+    },
+    {
+      "clean": 3705,
+      "stain": 2365,
+      "stain_answer": 39,
+      "receipt": 1276
+    },
+    {
+      "clean": 3484,
+      "stain": 2569,
+      "stain_answer": 43,
+      "receipt": 1299
+    },
+    {
+      "clean": 3187,
+      "stain": 2298,
+      "stain_answer": 43,
+      "receipt": 1403
+    }
+  ],
+  "synthetic_cards": true
+}

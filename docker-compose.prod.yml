@@ -1,0 +1,108 @@
+# One VM, for real use (DEPLOYMENT.md, Option A). docker-compose.yml is the demo stack; this one has no demo defaults:
+# a missing secret stops it before anything starts.
+#
+#   cp prod.env.example prod.env && chmod 600 prod.env      # fill it in; *.env is git-ignored
+#   docker compose --env-file prod.env -f docker-compose.prod.yml up -d --build --wait
+#
+# Ports listen on 127.0.0.1 only: a TLS reverse proxy on the same machine is the only way in. The database has no port.
+name: agrimate-prod
+
+x-hardened: &hardened
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  # Local copy only. Keep API logs at least 180 days in a log store (docs/security/privacy-and-retention.md).
+  logging: { driver: json-file, options: { max-size: 20m, max-file: "10" } }
+
+services:
+  db:
+    build: ./db               # Postgres 16, not root
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      POSTGRES_USER: agrimate
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD (openssl rand -hex 32)}
+      POSTGRES_DB: agrimate
+    volumes: ["db-data:/var/lib/postgresql/data"]
+    shm_size: 128m
+    mem_limit: 1g
+    stop_grace_period: 60s      # let Postgres finish its shutdown checkpoint
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agrimate -d agrimate"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [data]
+
+  api:
+    <<: *hardened
+    build: ./backend
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      DATABASE_URL: postgresql://agrimate:${DB_PASSWORD}@db:5432/agrimate
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET (openssl rand -hex 32)}
+      JWT_SECRET_PREVIOUS: ${JWT_SECRET_PREVIOUS:-}
+      JWT_SECRET_PREVIOUS_UNTIL: ${JWT_SECRET_PREVIOUS_UNTIL:-}
+      OTP_PEPPER: ${OTP_PEPPER:?set OTP_PEPPER (openssl rand -hex 32)}
+      CORS_ORIGINS: ${WEB_ORIGIN:?set WEB_ORIGIN, for example https://app.example.in}
+      TRUST_PROXY: ${TRUST_PROXY:-1}
+      SMS_PROVIDER: ${SMS_PROVIDER:?set SMS_PROVIDER to msg91, or to demo for a labelled pilot}
+      MSG91_AUTH_KEY: ${MSG91_AUTH_KEY:-}
+      MSG91_TEMPLATE_ID: ${MSG91_TEMPLATE_ID:-}
+      ALLOW_DEMO_OTP: ${ALLOW_DEMO_OTP:-0}
+      OTP_DEMO_NUMBERS: ${OTP_DEMO_NUMBERS:-}
+      OTP_DEMO_CODE: ${OTP_DEMO_CODE:-}
+      PRIVACY_CONTACT_EMAIL: ${PRIVACY_CONTACT_EMAIL:?set PRIVACY_CONTACT_EMAIL (shown in the privacy notice)}
+      GRIEVANCE_OFFICER_NAME: ${GRIEVANCE_OFFICER_NAME:?set GRIEVANCE_OFFICER_NAME (shown in the privacy notice)}
+      GRIEVANCE_ADDRESS: ${GRIEVANCE_ADDRESS:-}
+      SESSION_IDLE_HOURS: ${SESSION_IDLE_HOURS:-72}
+      REAUTH_WINDOW_MINUTES: ${REAUTH_WINDOW_MINUTES:-10}
+      RETENTION_DAYS: ${RETENTION_DAYS:-365}
+      METRICS_TOKEN: ${METRICS_TOKEN:-}
+    tmpfs: ["/tmp:size=16m"]
+    mem_limit: 512m
+    pids_limit: 128
+    ports: ["127.0.0.1:${AGRIMATE_API_PORT:-3000}:3000"]
+    networks: [data, front]
+
+  ml:
+    <<: *hardened
+    build: ./ml
+    environment:
+      AGRIMATE_READER: offline
+      CORS_ORIGINS: ${WEB_ORIGIN}
+      METRICS_TOKEN: ${METRICS_TOKEN:-}
+      AGRIMATE_READ_CONCURRENCY: ${AGRIMATE_READ_CONCURRENCY:-2}
+    tmpfs: ["/tmp:size=128m"]   # uploads on their way in: keep it above AGRIMATE_UPLOADS_MB (96)
+    mem_limit: ${AGRIMATE_ML_MEMORY:-2g}    # peak was 0.9 GB with two cards read at once
+    pids_limit: 256
+    ports: ["127.0.0.1:${AGRIMATE_ML_PORT:-8000}:8000"]
+    networks: [front]
+
+  web:
+    <<: *hardened
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: ${PUBLIC_API_URL:?set PUBLIC_API_URL, for example https://api.example.in}
+        NEXT_PUBLIC_ML_URL: ${PUBLIC_ML_URL:?set PUBLIC_ML_URL, for example https://reader.example.in}
+    depends_on:
+      api: { condition: service_healthy }
+      ml: { condition: service_healthy }
+    tmpfs: ["/tmp:size=16m", "/app/.next/cache:size=64m,uid=1000,gid=1000"]
+    mem_limit: 512m
+    pids_limit: 128
+    ports: ["127.0.0.1:${AGRIMATE_WEB_PORT:-3001}:3001"]
+    networks: [front]
+
+networks:
+  data: { internal: true }     # the database can be reached by the api only, and can reach nothing
+  front: {}
+
+volumes:
+  db-data:

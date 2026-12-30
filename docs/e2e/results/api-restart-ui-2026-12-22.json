@@ -1,0 +1,35 @@
+{
+  "scenario": "api-restart-ui",
+  "checks": [
+    {
+      "scenario": "api-restart-ui",
+      "name": "signed in through the page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "api-restart-ui",
+      "name": "backend down: the saved sign-in is not thrown away by the page",
+      "ok": true,
+      "detail": "token kept"
+    },
+    {
+      "scenario": "api-restart-ui",
+      "name": "after the backend restarts the farmer is still signed in (same token, no new code)",
+      "ok": true,
+      "detail": "api back in 573 ms"
+    },
+    {
+      "scenario": "api-restart-ui",
+      "name": "the old token still answers /auth/me 200 after the restart",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "scenario": "api-restart-ui",
+      "name": "no uncaught page error",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

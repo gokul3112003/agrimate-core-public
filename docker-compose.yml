@@ -1,0 +1,71 @@
+# One command for the whole app (ADR-0005):  docker compose up --build
+#   app        http://localhost:3001
+#   soil page  http://localhost:8000/soil   (works alone: docker compose up ml)
+# Host ports are set by AGRIMATE_WEB_PORT / AGRIMATE_API_PORT / AGRIMATE_ML_PORT (defaults above).
+# The browser URLs and CORS origins follow them; change a port and rebuild web (--build).
+# Defaults are demo settings: sign in with a demo number, no SMS is sent, and the API says so.
+# This file is the DEMO / CI stack. For a real single-VM deployment use docker-compose.prod.yml.
+services:
+  db:
+    build: ./db
+    environment:
+      POSTGRES_USER: agrimate
+      POSTGRES_PASSWORD: agrimate
+      POSTGRES_DB: agrimate
+    volumes: ["db-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agrimate -d agrimate"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build: ./backend
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      DATABASE_URL: postgresql://agrimate:agrimate@db:5432/agrimate
+      JWT_SECRET: ${JWT_SECRET:-}            # empty: see the next line (demo only)
+      # Demo only: with no JWT_SECRET, make a random one per container run. Real deployments leave
+      # this unset so a missing secret stops the API at boot (docker-compose.prod.yml does).
+      AGRIMATE_EPHEMERAL_JWT_SECRET: ${AGRIMATE_EPHEMERAL_JWT_SECRET:-1}
+      OTP_PEPPER: ${OTP_PEPPER:-}            # empty: derived from JWT_SECRET
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:${AGRIMATE_WEB_PORT:-3001}}
+      TRUST_PROXY: ${TRUST_PROXY:-0}         # 1 behind one reverse proxy (see DEPLOYMENT.md)
+      SMS_PROVIDER: ${SMS_PROVIDER:-demo}
+      ALLOW_DEMO_OTP: ${ALLOW_DEMO_OTP:-1}   # demo sign-in in a production build, labelled on screen
+      OTP_DEMO_NUMBERS: ${OTP_DEMO_NUMBERS:-9999900001,9999900002}
+      OTP_DEMO_CODE: ${OTP_DEMO_CODE:-246810}
+      MSG91_AUTH_KEY: ${MSG91_AUTH_KEY:-}
+      MSG91_TEMPLATE_ID: ${MSG91_TEMPLATE_ID:-}
+      # Privacy (ADR-0011). Real SMS mode refuses to start without the two contact fields.
+      PRIVACY_CONTACT_EMAIL: ${PRIVACY_CONTACT_EMAIL:-}
+      GRIEVANCE_OFFICER_NAME: ${GRIEVANCE_OFFICER_NAME:-}
+      GRIEVANCE_ADDRESS: ${GRIEVANCE_ADDRESS:-}
+      SESSION_IDLE_HOURS: ${SESSION_IDLE_HOURS:-72}
+      REAUTH_WINDOW_MINUTES: ${REAUTH_WINDOW_MINUTES:-10}
+      RETENTION_DAYS: ${RETENTION_DAYS:-365}
+    ports: ["${AGRIMATE_API_PORT:-3000}:3000"]
+
+  ml:
+    build: ./ml
+    environment:
+      AGRIMATE_READER: offline
+      CORS_ORIGINS: ${ML_CORS_ORIGINS:-http://localhost:${AGRIMATE_WEB_PORT:-3001},http://localhost:${AGRIMATE_ML_PORT:-8000}}
+    ports: ["${AGRIMATE_ML_PORT:-8000}:8000"]
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:${AGRIMATE_API_PORT:-3000}}
+        NEXT_PUBLIC_ML_URL: ${NEXT_PUBLIC_ML_URL:-http://localhost:${AGRIMATE_ML_PORT:-8000}}
+    depends_on:
+      api: { condition: service_healthy }
+      ml: { condition: service_healthy }
+    ports: ["${AGRIMATE_WEB_PORT:-3001}:3001"]
+
+volumes:
+  db-data:

@@ -1,0 +1,25 @@
+# Exact pins (ADR-0005). The offline reader needs only the first block.
+# offline soil-card reader + CLI
+rapidocr==3.10.0                 # Apache-2.0; ONNX models ship inside the wheel
+onnxruntime==1.32.0              # MIT
+opencv-python-headless==5.1.0.95 # Apache-2.0
+numpy==2.5.5                     # BSD-3-Clause
+pillow==13.0.0                   # MIT-CMU
+pypdfium2==5.15.2                # Apache-2.0 / BSD-3-Clause
+pyclipper==1.4.0                 # MIT (rapidocr)
+shapely==2.2.0                   # BSD-3-Clause (rapidocr)
+omegaconf==2.4.0                 # BSD-3-Clause (rapidocr)
+PyYAML==6.0.4                    # MIT (rapidocr)
+typer==0.29.3                    # MIT
+click==8.5.1                     # BSD-3-Clause
+pydantic==2.14.4                 # MIT
+# comparison engine (needs the tesseract binary; optional at run time)
+pytesseract==0.3.13              # Apache-2.0
+# HTTP service
+fastapi==0.165.1                 # MIT
+uvicorn==0.55.0                  # BSD-3-Clause
+python-multipart==0.0.34         # Apache-2.0
+python-dotenv==1.2.4             # BSD-3-Clause
+# cloud paths, used only when a key is set (voice opt-in, AGRIMATE_READER=cloud)
+anthropic==2.17.0                # MIT
+openai==1.109.1                  # Apache-2.0; 1.14.0 crashes on httpx>=0.28 (proxies kwarg)

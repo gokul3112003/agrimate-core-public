@@ -1,0 +1,50 @@
+[
+  {
+    "fault": "normalize.py: printed_oxide: '' -> 'x'",
+    "reason": "Only P2O5 or K2O is searched for in this text. Whatever stands in for a missing label or unit, it holds neither."
+  },
+  {
+    "fault": "normalize.py: printed_oxide: '' -> 'x' #2",
+    "reason": "Only P2O5 or K2O is searched for in this text. Whatever stands in for a missing label or unit, it holds neither."
+  },
+  {
+    "fault": "normalize.py: printed_oxide: label or '' -> label",
+    "reason": "Only P2O5 or K2O is searched for in this text. Whatever stands in for a missing label or unit, it holds neither. (It becomes the word 'None'.)"
+  },
+  {
+    "fault": "normalize.py: printed_oxide: unit or '' -> unit",
+    "reason": "Only P2O5 or K2O is searched for in this text. Whatever stands in for a missing label or unit, it holds neither. (It becomes the word 'None'.)"
+  },
+  {
+    "fault": "normalize.py: printed_basis: '' -> 'x'",
+    "reason": "A missing label names no nutrient, and neither does the letter x: both leave the basis open."
+  },
+  {
+    "fault": "normalize.py: printed_basis: ' ' -> ''",
+    "reason": "The gap left by the word phosphate or potash. Without it the words on both sides would join, and no label has a P or K split around that word."
+  },
+  {
+    "fault": "service.py: _question: False -> True",
+    "reason": "typed_only only changes the wording of the reason 'missing', and the calls that leave it out have other reasons."
+  },
+  {
+    "fault": "service.py: build_plan: 'en' -> ''",
+    "reason": "The texts fall back to English for a language they do not know (i18n.t), so an empty one also gives English."
+  },
+  {
+    "fault": "service.py: build_plan: 'en' -> '' #2",
+    "reason": "Same: i18n.t falls back to English."
+  },
+  {
+    "fault": "service.py: build_plan: lang if lang in LANGS else 'en' -> lang",
+    "reason": "Same: i18n.t falls back to English for an unknown language."
+  },
+  {
+    "fault": "service.py: build_plan: '' -> 'x'",
+    "reason": "canonical_unit knows neither '' nor 'x'."
+  },
+  {
+    "fault": "service.py: build_plan: ev and norm.reason in ('implausible', 'no_unit', 'no_basis') -> norm.reason in ('implausible', 'no_unit', 'no_basis')",
+    "reason": "All three reasons need a value, so there always is one."
+  }
+]

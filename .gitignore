@@ -1,0 +1,37 @@
+# Vercel
+.vercel
+
+# Environment / secrets
+.env
+.env.*
+*.env
+
+# Render API responses (contain sensitive info)
+render_services.json
+render_owners.json
+
+# Local tool configs
+.claude/
+.neon/
+skills-lock.json
+!.env.example
+
+# Dependencies and build output
+node_modules/
+dist/
+.next/
+coverage/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.coverage
+# synthetic card sets are regenerated from a seed (agrimate synth); real cards never enter git (DPDP)
+ml/data/
+# browser end-to-end failure screenshots
+frontend/e2e/out/
+# demo runs (scripts/demo)
+/out/
+/.venv-demo/

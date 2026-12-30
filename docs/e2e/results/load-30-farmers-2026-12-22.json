@@ -1,0 +1,150 @@
+{
+  "scenario": "farmers",
+  "checks": [
+    {
+      "scenario": "farmers",
+      "name": "30 farmers all complete the whole journey",
+      "ok": true,
+      "detail": "30/30 signed in"
+    },
+    {
+      "scenario": "farmers",
+      "name": "error rate 0 % (no failed or 5xx request)",
+      "ok": true,
+      "detail": "0/300 failed"
+    },
+    {
+      "scenario": "farmers",
+      "name": "no 5xx from the API under load",
+      "ok": true,
+      "detail": "0 5xx"
+    },
+    {
+      "scenario": "farmers",
+      "name": "API requests (everything but card reads): p95 under 2 s",
+      "ok": true,
+      "detail": "p50 21 ms, p95 73 ms, max 91 ms over 180 requests"
+    },
+    {
+      "scenario": "farmers",
+      "name": "card reads that were admitted: answered within the client timeout",
+      "ok": true,
+      "detail": "server time p50 50229 ms, p95 55400 ms, max 56328 ms over 60 reads"
+    },
+    {
+      "scenario": "farmers",
+      "name": "every card was eventually read (at most 30 taps each)",
+      "ok": true,
+      "detail": "252 refusals with 429 busy, retried; first tap to answer p50 51505 ms, p95 156091 ms"
+    },
+    {
+      "scenario": "farmers",
+      "name": "memory: processes stay within 3 GB together at peak",
+      "ok": true,
+      "detail": "api 72, ml 901, web 78 MB (sum 1051)"
+    }
+  ],
+  "farmers": 30,
+  "requests": 300,
+  "failed": 0,
+  "wallMs": 221610,
+  "shedAndRetried": 252,
+  "firstTapToAnswerMs": {
+    "n": 60,
+    "p50": 51505,
+    "p95": 156091,
+    "max": 214684
+  },
+  "perOperation": {
+    "sign-in (send-otp)": {
+      "calls": 30,
+      "errors": 0,
+      "n": 30,
+      "p50": 68,
+      "p95": 126,
+      "max": 184
+    },
+    "sign-in (verify-otp)": {
+      "calls": 30,
+      "errors": 0,
+      "n": 30,
+      "p50": 116,
+      "p95": 134,
+      "max": 136
+    },
+    "GET /api/listings (feed)": {
+      "calls": 30,
+      "errors": 0,
+      "n": 30,
+      "p50": 27,
+      "p95": 34,
+      "max": 35
+    },
+    "GET /api/inputs (catalogue)": {
+      "calls": 30,
+      "errors": 0,
+      "n": 30,
+      "p50": 16,
+      "p95": 46,
+      "max": 48
+    },
+    "POST /api/inputs/order": {
+      "calls": 30,
+      "errors": 0,
+      "n": 30,
+      "p50": 47,
+      "p95": 73,
+      "max": 73
+    },
+    "POST /api/listings": {
+      "calls": 30,
+      "errors": 0,
+      "n": 30,
+      "p50": 69,
+      "p95": 80,
+      "max": 91
+    },
+    "POST /api/soil-plan (card upload)": {
+      "calls": 60,
+      "errors": 0,
+      "n": 60,
+      "p50": 50229,
+      "p95": 55400,
+      "max": 56328
+    },
+    "GET /api/listings/mine": {
+      "calls": 30,
+      "errors": 0,
+      "n": 30,
+      "p50": 8,
+      "p95": 22,
+      "max": 24
+    },
+    "GET /api/inputs/orders/mine": {
+      "calls": 30,
+      "errors": 0,
+      "n": 30,
+      "p50": 5,
+      "p95": 11,
+      "max": 13
+    }
+  },
+  "memoryMb": {
+    "before": {
+      "api": 58,
+      "ml": 311,
+      "web": 78
+    },
+    "peak": {
+      "api": 72,
+      "ml": 901,
+      "web": 78
+    },
+    "after": {
+      "api": 72,
+      "ml": 421,
+      "web": 78
+    }
+  },
+  "errors": {}
+}

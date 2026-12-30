@@ -1,0 +1,53 @@
+{
+  "scenario": "ml-slow",
+  "checks": [
+    {
+      "scenario": "ml-slow",
+      "name": "while the reader is slow the button says it is working and is disabled",
+      "ok": true,
+      "detail": "at 5 s: \"Reading the card…\""
+    },
+    {
+      "scenario": "ml-slow",
+      "name": "a 30 s delay: the plan still arrives, nothing is lost",
+      "ok": true,
+      "detail": "status plan after 36125 ms"
+    },
+    {
+      "scenario": "ml-slow",
+      "name": "reader that never answers: the page gives up with a message after its 120 s limit",
+      "ok": true,
+      "detail": "after 120300 ms: \"The card reader is taking too long to answer. Please try again in a minute.\""
+    },
+    {
+      "scenario": "ml-slow",
+      "name": "and the button can be pressed again",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "ml-slow",
+      "name": "the stalled request is one open connection on the reader side while the page waits",
+      "ok": true,
+      "detail": "proxy open=1"
+    },
+    {
+      "scenario": "ml-slow",
+      "name": "closing the page leaves no hung connection (proxy open=0, upstream aborted)",
+      "ok": true,
+      "detail": "{\"requests\":5,\"completed\":3,\"clientAborted\":2,\"upstreamErrors\":0,\"open\":0,\"mode\":{\"delay\":0,\"hang\":true}}"
+    },
+    {
+      "scenario": "ml-slow",
+      "name": "the reader stays healthy under the slow client",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "ml-slow",
+      "name": "no uncaught page error",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

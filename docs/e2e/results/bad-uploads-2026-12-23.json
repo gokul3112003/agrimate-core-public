@@ -1,0 +1,184 @@
+{
+  "scenario": "bad-uploads",
+  "checks": [
+    {
+      "scenario": "bad-uploads",
+      "name": "30 MB image upload (image/jpeg)",
+      "ok": true,
+      "detail": "413 in 138 ms: {\"detail\":\"Photo is larger than 5 MB.\",\"code\":\"file_too_large\"}"
+    },
+    {
+      "scenario": "bad-uploads",
+      "name": "30 MB PDF upload (application/pdf, under the 32 MB PDF limit)",
+      "ok": true,
+      "detail": "422 in 139 ms: {\"detail\":\"The upload was cut off. Try again.\",\"code\":\"invalid_request\"}"
+    },
+    {
+      "scenario": "bad-uploads",
+      "name": "800 MB body with no declared length",
+      "ok": true,
+      "detail": "413 in 86 ms: {\"detail\":\"The request is larger than 33 MB.\",\"code\":\"payload_too_large\"}"
+    },
+    {
+      "scenario": "bad-uploads",
+      "name": "wrong content type: text/plain notes.txt",
+      "ok": true,
+      "detail": "415 in 4 ms: {\"detail\":\"Upload a JPG, PNG, WEBP or PDF.\",\"code\":\"unsupported_media_type\"}"
+    },
+    {
+      "scenario": "bad-uploads",
+      "name": "wrong content type: application/octet-stream virus.exe",
+      "ok": true,
+      "detail": "415 in 4 ms: {\"detail\":\"Upload a JPG, PNG, WEBP or PDF.\",\"code\":\"unsupported_media_type\"}"
+    },
+    {
+      "scenario": "bad-uploads",
+      "name": "wrong content type: HTML labelled image/jpeg",
+      "ok": true,
+      "detail": "415 in 5 ms: {\"detail\":\"That is a text or web file. Upload a JPG, PNG, WEBP or PDF.\",\"code\":\"unsupporte"
+    },
+    {
+      "scenario": "bad-uploads",
+      "name": "truncated JPEG (first 35 % of a real card)",
+      "ok": true,
+      "detail": "422 in 5 ms: {\"detail\":\"The upload was cut off. Try again.\",\"code\":\"invalid_request\"}"
+    },
+    {
+      "scenario": "bad-uploads",
+      "name": "truncated JPEG (header only, 600 bytes)",
+      "ok": true,
+      "detail": "422 in 5 ms: {\"detail\":\"The upload was cut off. Try again.\",\"code\":\"invalid_request\"}"
+    },
+    {
+      "scenario": "bad-uploads",
+      "name": "empty file",
+      "ok": true,
+      "detail": "422 in 5 ms: {\"detail\":\"The uploaded file is empty.\",\"code\":\"empty_file\"}"
+    },
+    {
+      "scenario": "bad-uploads",
+      "name": "random bytes labelled image/png",
+      "ok": true,
+      "detail": "422 in 4 ms: {\"detail\":\"The file is not a readable image.\",\"code\":\"invalid_request\"}"
+    },
+    {
+      "scenario": "bad-uploads",
+      "name": "decompression bomb: 15000 x 15000 PNG (a few hundred KB)",
+      "ok": true,
+      "detail": "422 in 15 ms: {\"detail\":\"The photo is too large. Retake it at a lower resolution.\",\"code\":\"invalid_reque"
+    },
+    {
+      "scenario": "bad-uploads",
+      "name": "no file and no typed values",
+      "ok": true,
+      "detail": "422 in 4 ms: {\"detail\":\"Upload a soil report, or type the N, P and K values.\",\"code\":\"invalid_request\"}"
+    },
+    {
+      "scenario": "bad-uploads",
+      "name": "unknown soil profile id",
+      "ok": true,
+      "detail": "200 in 3062 ms: {\"status\":\"needs_input\",\"questions\":[{\"field\":\"profile\",\"reason\":\"unknown_profile\",\"messag"
+    },
+    {
+      "scenario": "bad-uploads",
+      "name": "typed values that are not JSON",
+      "ok": true,
+      "detail": "422 in 3 ms: {\"detail\":\"values must be a JSON object.\",\"code\":\"invalid_request\"}"
+    },
+    {
+      "scenario": "bad-uploads",
+      "name": "typed values with a negative nitrogen",
+      "ok": true,
+      "detail": "200 in 4 ms: {\"status\":\"needs_input\",\"questions\":[{\"field\":\"nitrogen\",\"reason\":\"missing\",\"message\":\"Nit"
+    },
+    {
+      "scenario": "bad-uploads",
+      "name": "typed values with a 5,000-digit number",
+      "ok": true,
+      "detail": "422 in 4 ms: {\"detail\":\"values must be a JSON object.\",\"code\":\"invalid_request\"}"
+    },
+    {
+      "scenario": "bad-uploads",
+      "name": "typed values nested 100,000 deep",
+      "ok": true,
+      "detail": "422 in 7 ms: {\"detail\":\"values must be a JSON object.\",\"code\":\"invalid_request\"}"
+    },
+    {
+      "scenario": "bad-uploads",
+      "name": "\"confirmed\" sent as the text \"false\"",
+      "ok": true,
+      "detail": "422 in 12 ms: {\"detail\":\"nitrogen: confirmed must be true or false.\",\"code\":\"invalid_request\"}"
+    },
+    {
+      "scenario": "bad-uploads",
+      "name": "an infinite field size",
+      "ok": true,
+      "detail": "422 in 3 ms: {\"detail\":[{\"loc\":[\"body\",\"area\"],\"msg\":\"Input should be a finite number\",\"type\":\"finite_n"
+    },
+    {
+      "scenario": "bad-uploads",
+      "name": "backend: 100 KB JSON body (limit 32 KB)",
+      "ok": true,
+      "detail": "413 in 5 ms: {\"error\":\"Request body is larger than 32 KB.\"}"
+    },
+    {
+      "scenario": "bad-uploads",
+      "name": "backend: malformed JSON body",
+      "ok": true,
+      "detail": "400 in 3 ms: {\"error\":\"Request body is not valid JSON.\"}"
+    },
+    {
+      "scenario": "bad-uploads",
+      "name": "backend: body sent as text/plain",
+      "ok": true,
+      "detail": "400 in 13 ms: {\"error\":\"phoneNumber: Invalid input\"}"
+    },
+    {
+      "scenario": "bad-uploads",
+      "name": "backend: a card photo posted to the API by mistake (multipart)",
+      "ok": true,
+      "detail": "401 in 2 ms: {\"error\":\"Sign in first: the access token is missing.\"}"
+    },
+    {
+      "scenario": "bad-uploads",
+      "name": "backend: 20 KB Authorization header",
+      "ok": true,
+      "detail": "431 in 4 ms: "
+    },
+    {
+      "scenario": "bad-uploads",
+      "name": "backend: 200 KB URL",
+      "ok": true,
+      "detail": "431 in 4 ms: "
+    },
+    {
+      "scenario": "bad-uploads",
+      "name": "web: unknown page",
+      "ok": true,
+      "detail": "404 in 12 ms: <!DOCTYPE html><html lang=\"en\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content="
+    },
+    {
+      "scenario": "bad-uploads",
+      "name": "no 5xx for any bad input",
+      "ok": true,
+      "detail": "0 5xx"
+    },
+    {
+      "scenario": "bad-uploads",
+      "name": "reader and API still healthy afterwards",
+      "ok": true,
+      "detail": "ml 200, api 200"
+    },
+    {
+      "scenario": "bad-uploads",
+      "name": "reader memory stays bounded (peak growth under 600 MB, back within 300 MB after)",
+      "ok": true,
+      "detail": "ml rss 361 -> peak 781 -> 363 MB"
+    }
+  ],
+  "mlRssMb": {
+    "before": 361,
+    "peak": 781,
+    "after": 363
+  }
+}

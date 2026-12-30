@@ -1,0 +1,11 @@
+{
+  "scenario": "db-outage",
+  "checks": [
+    {
+      "scenario": "db-outage",
+      "name": "scenario ran to the end",
+      "ok": false,
+      "detail": "locator.click: Timeout 30000ms exceeded. | Call log: | \u001b[2m  - waiting for getByTestId('demo-banner').getByRole('button').nth(46)\u001b[22m"
+    }
+  ]
+}

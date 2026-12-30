@@ -1,0 +1,1032 @@
+
+
+
+
+
+
+
+
+🌾  AGRIMATE
+
+Product Requirements Document (PRD) + GSD Task Breakdown
+
+The Complete AI-Powered Smart Farming Platform
+
+
+
+Field
+Details
+Product Name
+Agrimate — Smart Farming Platform
+Version
+v1.0 — Initial Release
+Document Type
+PRD + GSD (Get Sh*t Done) Task Breakdown
+Target Users
+Small, Medium &amp; Large-Scale Farmers
+Primary Markets
+India, Southeast Asia, Africa (Expandable Globally)
+Document Date
+Sun Mar 08 2026
+Status
+Ready for Development
+
+
+
+
+
+1. Executive Summary
+
+Agrimate is a comprehensive AI-powered mobile and web application designed to serve farmers at every stage of their agricultural journey — from land preparation and crop selection to harvesting, selling, and logistics. The platform bridges the gap between traditional farming knowledge and modern technology through voice interaction, IoT sensor integration, real-time market intelligence, and automated supply chain management.
+
+
+
+The core philosophy is: make every farmer as smart as the best agronomist, as connected as a commodity trader, and as efficient as a modern supply chain manager — all through a simple smartphone interface.
+
+
+
+
+
+2. Problem Statement — Issues Faced by Farmers
+
+
+2.1 Land Preparation Challenges
+
+
+Lack of soil health data — farmers do not know pH levels, nutrient deficiencies (N, P, K), or organic matter content
+
+
+Incorrect tillage decisions — over-tilling or under-tilling leading to soil compaction or poor aeration
+
+
+Waterlogging and drainage issues — inability to predict or manage excess water retention
+
+
+Salinity and soil toxicity — high sodium or chemical residue from past crop cycles
+
+
+Erosion — improper land contouring causing topsoil loss during rain
+
+
+No guidance on cover cropping or green manure to restore soil health between seasons
+
+
+
+
+2.2 Crop Selection Challenges
+
+
+No data-driven crop recommendation — farmers rely purely on tradition or neighbour&apos;s advice
+
+
+Mismatch between soil type and crop requirements — e.g., water-intensive crops in dry zones
+
+
+Weather unpredictability — farmers don&apos;t know upcoming rainfall, frost, heat waves
+
+
+Water availability ignorance — groundwater levels and irrigation potential not considered
+
+
+Market price blindness — choosing crops that have low demand or surplus at harvest time
+
+
+Lack of awareness about intercropping or polyculture systems to maximise yield per acre
+
+
+
+
+2.3 Input &amp; Resource Management Problems
+
+
+Incorrect fertiliser application — under/over-application leading to poor yield or soil damage
+
+
+Pesticide overuse — leading to chemical resistance and food safety risks
+
+
+Seed selection confusion — non-certified or low-quality seeds reducing germination rates
+
+
+Water wastage — flood irrigation instead of drip/sprinkler where suitable
+
+
+Energy costs for irrigation — no smart scheduling leading to peak-hour electricity bills
+
+
+
+
+2.4 Crop Growth &amp; Monitoring Problems
+
+
+No real-time monitoring — farmers physically walk fields; late detection of disease or pest attacks
+
+
+Nutrient deficiency goes undetected — yellowing leaves or stunted growth attributed to wrong cause
+
+
+Pest and disease identification errors — wrong pesticide applied, wasting money and damaging crop
+
+
+Irrigation timing errors — crops stressed due to under or over-watering
+
+
+No weather event alerts — sudden hailstorms or frost wiping out unprotected crops
+
+
+
+
+2.5 Harvest &amp; Post-Harvest Challenges
+
+
+Wrong harvest timing — crops harvested too early or too late, losing quality and value
+
+
+Post-harvest losses — improper storage leading to 20-40% losses in many crops
+
+
+No knowledge of value-added options — selling raw when dried, processed, or packaged fetches 3x price
+
+
+Market price manipulation — middlemen (mandis) giving below-market rates to uninformed farmers
+
+
+No cold chain access — perishable produce spoiling before reaching buyer
+
+
+
+
+2.6 Market Access &amp; Sales Challenges
+
+
+No direct buyer access — forced to sell through multiple intermediary layers
+
+
+Lack of digital payment infrastructure — unable to receive payments securely
+
+
+Language and literacy barriers — most digital platforms are inaccessible to non-literate farmers
+
+
+No contract farming access — unable to negotiate forward contracts to guarantee income
+
+
+Transport cost uncertainty — inability to compare transport options or negotiate rates
+
+
+
+
+2.7 Financial &amp; Insurance Challenges
+
+
+No access to formal credit at fair rates — reliance on predatory moneylenders
+
+
+Crop insurance complexity — unable to file claims or understand coverage
+
+
+No income planning — unable to forecast revenue and manage household expenses
+
+
+Lack of subsidy awareness — many government schemes go unclaimed due to unawareness
+
+
+
+
+
+3. Product Vision &amp; Goals
+
+Agrimate will function as a single unified platform that automates, advises, and connects farmers across the entire agricultural value chain. It will be the only app a farmer needs.
+
+
+Goal
+Description
+Success Metric
+Increase Yield
+AI crop recommendations matched to real soil, water &amp; weather data
++20% avg. yield within 2 seasons
+Reduce Input Waste
+Smart fertiliser &amp; irrigation automation
+-30% input cost
+Market Intelligence
+Real-time price data + sell/hold recommendations
++25% revenue per harvest
+Eliminate Middlemen
+Direct digital marketplace with verified buyers
+60% of farmers sell direct within 6 months
+Automate Logistics
+1-click Uber/Porter/logistics integration
+&lt;2hr pickup scheduling
+Financial Inclusion
+Credit scoring, loan access, insurance navigation
+50% of users access formal credit Y1
+
+
+
+
+
+
+4. Core Features — Full Specification
+
+
+4.1 Smart Land &amp; Soil Analysis Module
+
+
+Connect with soil testing labs via QR code; auto-upload NPK, pH, micronutrient resultsSoil Test Integration: 
+
+
+Generate a 0-100 soil health score with specific corrective recommendationsAI Soil Health Score: 
+
+
+Support for soil moisture, EC (electrical conductivity), temperature sensorsIoT Sensor Integration: 
+
+
+Use NDVI (vegetation index) data from satellite to map field health zonesSatellite Field Mapping: 
+
+
+Step-by-step tillage, composting, and amendment instructions based on soil dataLand Preparation Guide: 
+
+
+
+
+4.2 AI Crop Recommendation Engine
+
+
+Considers soil type, pH, rainfall, temperature, water table, market price, and farmer&apos;s budgetMulti-Factor Analysis: 
+
+
+Auto-generates optimal sowing, fertilising, harvesting dates for recommended cropsSeasonal Calendar: 
+
+
+AI recommends companion crops to maximise land productivityIntercropping Suggestions: 
+
+
+Each crop gets a weather risk, market risk, and water risk score before selectionRisk Rating: 
+
+
+Farmer can compare 3 crops side by side before making a decisionWhat-If Scenarios: 
+
+
+
+
+4.3 Weather Intelligence &amp; Alerts
+
+
+Village-level weather data, not just city-levelHyper-local 14-day forecast: 
+
+
+Push + SMS + Voice alerts for rain, frost, heat wave, drought conditionsReal-time alerts: 
+
+
+Notify farmer of ideal pesticide/herbicide spray windows (no rain, low wind)Spray window alerts: 
+
+
+3-month monsoon and dry spell prediction for crop planningSeasonal outlook: 
+
+
+
+
+4.4 Voice &amp; Multilingual Assistant
+
+
+Farmer speaks into the app; AI responds in their local language via voiceVoice-first interaction: 
+
+
+Hindi, Tamil, Telugu, Punjabi, Marathi, Kannada, Bengali, Gujarati, Malayalam (expandable)Languages: 
+
+
+Full app functionality available without any reading — pure voice navigationIlliteracy support: 
+
+
+Core voice guidance works without internet via pre-cached AI modelOffline mode: 
+
+
+Farmers can interact via WhatsApp voice messages for those without smartphonesWhatsApp integration: 
+
+
+
+
+4.5 IoT Sensor Dashboard &amp; Automated Orders
+
+
+Supports soil moisture, temperature, leaf wetness, weather station, water flow metersSensor compatibility: 
+
+
+Visual field map showing all sensor readings updated every 15 minutesReal-time dashboard: 
+
+
+Low moisture = irrigation trigger alert; High temperature = shade/irrigation alertAutomated alerts: 
+
+
+When sensor detects critical nutrient deficiency + manual order unavailable, system auto-orders from nearest supplier with farmer approval via 1-tap confirmationAUTO-ORDER FERTILISER: 
+
+
+If fertiliser cannot be sourced locally within 24hrs, system auto-escalates to regional supplier or online delivery with express shippingEmergency supply logic: 
+
+
+Real-time delivery tracking of all input orders in-appOrder tracking: 
+
+
+
+
+4.6 Sell Intelligence — When &amp; How to Sell
+
+
+Live commodity prices from AGMARKNET, private markets, and retail buyersReal-time mandi prices: 
+
+
+Based on current price vs. 3-year historical trend + upcoming supply glut predictions, AI tells farmer: SELL NOW / HOLD X DAYS / PROCESS BEFORE SELLINGAI SELL SIGNAL: 
+
+
+AI calculates profitability comparison — e.g., tomato: sell fresh (Rs. 8/kg) vs. sun-dried (Rs. 120/kg) vs. paste (Rs. 180/kg)RAW vs. DRIED vs. PROCESSED analysis: 
+
+
+Alert farmers to futures market movements that signal upcoming price changesFutures awareness: 
+
+
+Weighs cost of holding (storage, quality loss) vs. expected price gain before recommending holdStorage cost calculator: 
+
+
+
+
+4.7 Digital Marketplace — Sell Without Hassle
+
+
+Retailers, food processors, exporters, and restaurants verified on the platformVerified buyer network: 
+
+
+Farmer photographs produce, enters quantity and desired price — listing live in 2 minutesDirect listing: 
+
+
+Suggests optimal listing price based on market data and produce qualityAI pricing assistant: 
+
+
+Multiple buyers can bid; farmer accepts best offerBidding system: 
+
+
+Digital contract generation with payment terms, delivery timeline, and quality standardsContracts: 
+
+
+UPI, bank transfer, escrow for secure settlement; auto-invoice generatedDigital payments: 
+
+
+Both buyers and farmers rated for reliability and qualityRatings system: 
+
+
+
+
+4.8 Logistics Integration
+
+
+One-click book of pickup vehicle — app calculates optimal truck size based on produce weight and distanceUber/Porter integration: 
+
+
+Partner network of refrigerated transport for perishable produceCold chain logistics: 
+
+
+Farmers in same village can combine loads to reduce per-unit transport costFPO aggregation: 
+
+
+Real-time GPS tracking of produce shipment shared with buyerLive tracking: 
+
+
+Automated payment release to farmer upon delivery confirmationDelivery confirmation + payment release: 
+
+
+
+
+4.9 Financial Services Module
+
+
+Platform builds a farm-based credit score using yield history, sales history, and land recordsCredit scoring: 
+
+
+Connects farmers with NBFC and bank partners for crop loans, equipment loansLoan marketplace: 
+
+
+Auto-fills PMFBY and private insurance claim forms; sends reminders for deadlinesCrop insurance navigator: 
+
+
+AI scans farmer&apos;s profile and lists all eligible government schemes and subsidiesSubsidy finder: 
+
+
+Projects expected income based on crop, yield estimate, and current market priceIncome forecasting: 
+
+
+
+
+4.10 Community &amp; Knowledge Hub
+
+
+Voice and text discussions by crop type and regionFarmer community forums: 
+
+
+Verified agronomists available for 1:1 consultation (paid/free tier)Expert connect: 
+
+
+Short farming tutorials in local language, downloadable for offline viewingVideo library: 
+
+
+Farmer photographs affected crop; AI identifies issue and recommends treatment in 30 secondsPest/disease photo diagnosis: 
+
+
+
+
+
+
+5. Technology Stack
+Layer
+Technology
+Purpose
+Frontend Mobile
+React Native
+Cross-platform iOS &amp; Android app
+Frontend Web
+Next.js
+Farmer dashboard &amp; buyer marketplace
+Backend API
+Node.js + FastAPI (Python)
+Core services + AI/ML services
+AI / ML
+Claude API + Custom ML Models
+Recommendations, voice, diagnosis
+IoT Integration
+MQTT Protocol + AWS IoT Core
+Sensor data ingestion
+Database
+PostgreSQL + TimescaleDB
+Relational + time-series sensor data
+Cache
+Redis
+Real-time price feeds &amp; session
+Voice AI
+Whisper (STT) + TTS + Claude
+Multilingual voice assistant
+Maps &amp; Satellite
+Google Maps API + NASA NDVI
+Field mapping &amp; satellite data
+Payments
+Razorpay / Stripe
+Marketplace payments &amp; escrow
+Logistics API
+Uber Freight / Porter API
+Transport booking
+Weather
+OpenWeatherMap + IMD API
+Hyper-local forecasts
+Market Prices
+AGMARKNET API + Scrapers
+Live mandi price data
+Notifications
+Firebase FCM + Twilio SMS
+Alerts across all devices
+Hosting
+AWS (India region) + CDN
+Low latency for rural users
+
+
+
+
+
+
+6. GSD — Get Sh*t Done Task Breakdown
+
+This section breaks the entire Agrimate platform into small, isolated, executable tasks. Each task is designed to be completed independently by AI (via Ralph Loop) or a developer without requiring full context of the entire project. Priority levels: P0 = Critical (build first), P1 = High, P2 = Medium.
+
+
+
+
+Phase 1 — Foundation &amp; Infrastructure
+Task ID
+Task Title
+Description
+Priority
+Effort
+Module
+T-001
+Project Repo Setup
+Initialize monorepo with frontend, backend, ML folders. Setup CI/CD pipeline with GitHub Actions.
+P0
+S (1d)
+DevOps
+T-002
+Database Schema Design
+Design PostgreSQL schema for users, farms, crops, sensors, orders, listings, transactions.
+P0
+M (2d)
+Backend
+T-003
+Auth System
+JWT-based auth with OTP login (phone number). No email required for farmers.
+P0
+M (2d)
+Backend
+T-004
+Farmer Profile Setup
+Form to capture: name, village, district, land size, crops grown, preferred language.
+P0
+S (1d)
+Frontend
+T-005
+API Gateway Setup
+Setup rate limiting, auth middleware, logging, and error handling on all API routes.
+P0
+S (1d)
+Backend
+T-006
+Multilingual i18n
+Implement i18n framework. Load language packs for Hindi, Tamil, Telugu, Punjabi, Marathi.
+P0
+M (3d)
+Frontend
+T-007
+Voice Input Module
+Integrate Whisper STT. Record voice, transcribe, pass to Claude API, return voice response.
+P0
+L (4d)
+AI/Voice
+T-008
+Offline Mode Core
+Cache critical AI models and crop guides locally using IndexedDB / SQLite on device.
+P1
+L (4d)
+Frontend
+
+
+
+
+Phase 2 — Soil &amp; Crop Intelligence
+Task ID
+Task Title
+Description
+Priority
+Effort
+Module
+T-009
+Soil Report Upload
+QR scan + PDF/image upload for soil test reports. OCR to extract NPK, pH values automatically.
+P0
+M (2d)
+Soil Module
+T-010
+Soil Health Score AI
+Claude API prompt to generate 0-100 soil score + deficiency list + corrective actions from soil data.
+P0
+M (2d)
+AI
+T-011
+Crop Recommendation Engine
+Multi-factor AI engine: inputs soil data, weather API, water table, budget → outputs top 3 crops with scores.
+P0
+L (5d)
+AI
+T-012
+Crop Comparison UI
+Side-by-side comparison card for 3 recommended crops: yield estimate, water need, market price, risk score.
+P0
+M (2d)
+Frontend
+T-013
+Seasonal Calendar Generator
+Auto-generate sowing-to-harvest calendar with fertiliser dates, irrigation schedule, and pest risk dates.
+P1
+M (3d)
+AI
+T-014
+Intercropping Advisor
+AI suggests 2-3 intercrop combinations for selected primary crop with expected revenue uplift.
+P1
+S (2d)
+AI
+T-015
+Land Preparation Guide
+Step-by-step tillage and amendment guide based on soil report. Delivered as voice + illustrated text.
+P1
+M (2d)
+Content/AI
+
+
+
+
+Phase 3 — IoT, Weather &amp; Monitoring
+Task ID
+Task Title
+Description
+Priority
+Effort
+Module
+T-016
+IoT Sensor Onboarding
+UI to register sensors by type (moisture, temp, EC). Pair via QR code or manual device ID.
+P0
+M (3d)
+IoT
+T-017
+MQTT Data Ingestion
+Setup MQTT broker. Receive sensor data every 5 mins. Store in TimescaleDB.
+P0
+L (3d)
+IoT/Backend
+T-018
+Sensor Dashboard UI
+Real-time field map with colour-coded sensor zones. Charts for past 7 days per sensor.
+P0
+L (4d)
+Frontend
+T-019
+Weather API Integration
+Integrate OpenWeatherMap + IMD API. Store hyper-local daily forecast per village coordinates.
+P0
+M (2d)
+Backend
+T-020
+Weather Alert Engine
+Rule engine: frost &lt; 4C → alert; rain &gt; 40mm → alert; heat &gt; 42C → alert. Push + SMS + Voice.
+P0
+M (2d)
+Backend/Alerts
+T-021
+AUTO-ORDER FERTILISER LOGIC
+If soil sensor detects critical N/P/K deficiency AND no pending order exists → generate draft order → send 1-tap approval to farmer → place order on approval.
+P0
+XL (6d)
+AI/Orders
+T-022
+Emergency Supplier Escalation
+If local supplier cannot fulfil within 24hrs → auto-escalate to regional supplier → then express online delivery. Full tracking in-app.
+P0
+L (4d)
+Orders/Backend
+T-023
+Irrigation Scheduler
+Based on soil moisture sensor + weather forecast, generate optimal irrigation schedule. Alert when to start/stop.
+P1
+M (3d)
+AI/IoT
+T-024
+Pest/Disease Photo Diagnosis
+Camera upload → Claude Vision API → identify disease/pest → treatment recommendation with product name and dosage.
+P1
+L (4d)
+AI/Vision
+T-025
+Spray Window Alerts
+Detect low-wind + no-rain windows for ideal pesticide spraying. Push 12hr advance notice.
+P2
+S (2d)
+AI/Weather
+
+
+
+
+Phase 4 — Market Intelligence &amp; Sell Signal
+Task ID
+Task Title
+Description
+Priority
+Effort
+Module
+T-026
+Mandi Price Data Pipeline
+Scrape AGMARKNET + integrate private APIs. Update commodity prices every 2 hours per district.
+P0
+L (4d)
+Data/Backend
+T-027
+Price History Database
+Store 3-year price history per commodity per district for trend analysis.
+P0
+M (2d)
+Backend/DB
+T-028
+AI SELL SIGNAL Engine
+Claude analysis: current price vs historical mean + upcoming supply forecast → SELL NOW / HOLD / PROCESS recommendation with reasoning.
+P0
+XL (6d)
+AI
+T-029
+RAW vs. DRIED vs. VAP Calculator
+For each crop, calculate: revenue as fresh, sun-dried, processed. Show profit delta and effort required.
+P0
+M (3d)
+AI/Frontend
+T-030
+Price Alert Subscription
+Farmer sets target price per crop. System sends alert when market hits that price.
+P1
+S (2d)
+Backend/Alerts
+T-031
+Income Forecasting Tool
+Input: crop type, expected yield, current price → Output: projected gross income, costs, net income.
+P1
+M (2d)
+AI/Frontend
+T-032
+Futures Market Awareness
+Display commodity futures prices. AI explains if futures signal upcoming price rise or fall in plain language.
+P2
+M (3d)
+Data/AI
+
+
+
+
+Phase 5 — Digital Marketplace
+Task ID
+Task Title
+Description
+Priority
+Effort
+Module
+T-033
+Buyer Onboarding &amp; Verification
+Buyer registration with GST/FSSAI verification. KYC document upload and admin review.
+P0
+L (4d)
+Marketplace
+T-034
+Produce Listing UI
+Photo upload, quantity, grade, desired price, pickup location, available date. Published in &lt;2 min.
+P0
+M (3d)
+Frontend
+T-035
+AI Pricing Assistant
+Suggest optimal listing price based on current mandi rates, produce quality grade, and demand.
+P0
+M (2d)
+AI
+T-036
+Buyer Search &amp; Discovery
+Buyers search by crop, region, quantity, grade. Filters and map-based search.
+P0
+M (3d)
+Frontend/Backend
+T-037
+Bidding System
+Buyers place bids on listings. Farmer sees all bids. Auto-expiry and accept/reject flow.
+P0
+L (4d)
+Backend
+T-038
+Digital Contract Generation
+Auto-generate PDF contract on deal acceptance. Includes quantity, price, delivery date, quality terms.
+P0
+M (3d)
+Backend/PDF
+T-039
+Payment Integration (UPI/Escrow)
+Integrate Razorpay. Buyer deposits to escrow on contract sign. Release to farmer on delivery confirmation.
+P0
+L (5d)
+Payments
+T-040
+Ratings &amp; Review System
+Post-transaction rating for buyer and farmer. Displayed on profile. Minimum 3 ratings to be searchable.
+P1
+M (2d)
+Backend/Frontend
+T-041
+Dispute Resolution Flow
+Raise dispute, upload evidence (photos), 48hr resolution window with platform mediator.
+P1
+L (3d)
+Backend
+T-042
+FPO Group Selling
+Farmers group under an FPO can combine listings to meet minimum buyer order quantities.
+P2
+L (4d)
+Marketplace
+
+
+
+
+Phase 6 — Logistics Integration
+Task ID
+Task Title
+Description
+Priority
+Effort
+Module
+T-043
+Uber Freight API Integration
+Connect Uber Freight / Porter API. Show available vehicles, estimated cost, and ETA.
+P0
+L (5d)
+Logistics
+T-044
+Vehicle Size Calculator
+Input: crop type, quantity in kg → Auto-calculate minimum vehicle size required (mini-truck, tempo, truck).
+P0
+S (1d)
+Logistics/AI
+T-045
+1-Click Pickup Booking
+From confirmed sale: show vehicle options → farmer selects → booking confirmed → driver assigned.
+P0
+M (3d)
+Frontend/Logistics
+T-046
+Shipment Live Tracking
+GPS tracking of vehicle shared with farmer and buyer. Real-time ETA updates.
+P0
+M (2d)
+Frontend
+T-047
+Cold Chain Partner Network
+Manual partner listing for refrigerated transport. Show availability by district. Book via call or in-app.
+P1
+M (3d)
+Logistics
+T-048
+Shared Logistics (FPO)
+Multiple farmers in same village combine produce for single truck to reduce per-kg transport cost.
+P2
+L (4d)
+Logistics
+
+
+
+
+Phase 7 — Financial Services
+Task ID
+Task Title
+Description
+Priority
+Effort
+Module
+T-049
+Farm Credit Score Engine
+Build score (0-850) from: land record, sales history on platform, yield data, years farming. Updated per season.
+P1
+XL (7d)
+Finance/AI
+T-050
+Loan Marketplace
+List partner NBFCs/banks. Filter by loan type, amount, rate. Apply button with pre-filled data from farm profile.
+P1
+L (4d)
+Finance
+T-051
+PMFBY Insurance Assistant
+Guided insurance enrolment. Auto-fill forms. Reminder 7 days before enrolment deadline. Claim filing guide.
+P1
+L (4d)
+Finance
+T-052
+Subsidy Finder AI
+Farmer completes profile → AI scans all central + state schemes → displays eligible subsidies with application links.
+P1
+M (3d)
+AI/Finance
+T-053
+Harvest Income Projection
+Input crop + expected harvest date + current price → project net income after input costs and logistics.
+P2
+M (2d)
+AI
+
+
+
+
+Phase 8 — Community &amp; Support
+Task ID
+Task Title
+Description
+Priority
+Effort
+Module
+T-054
+Community Forum
+Region + crop-specific text and voice forums. Upvote answers. Moderation for spam.
+P2
+L (4d)
+Community
+T-055
+Expert Consultation
+Agronomist directory. Book 15-min video/voice call. Free tier: 1 call/month. Paid: unlimited.
+P2
+L (4d)
+Community
+T-056
+Video Knowledge Library
+Short farming tutorial videos by crop, in local language. Downloadable for offline. Searchable.
+P2
+M (3d)
+Content
+T-057
+WhatsApp Bot Integration
+Farmers interact via WhatsApp. Send voice note → AI transcribes → responds with crop advice + price info.
+P1
+L (5d)
+AI/Integrations
+T-058
+Push Notification System
+Unified notification centre. Categories: Alerts, Market, Orders, Logistics, Community. Granular opt-in.
+P0
+M (2d)
+Backend
+
+
+
+
+
+
+7. Release Phases &amp; Timeline
+Phase
+Focus
+Key Deliverables
+Duration
+Phase 1 — MVP
+Core farming value
+Auth, Soil Analysis, Crop Recommendation, Weather Alerts, Voice Assistant
+8 Weeks
+Phase 2 — Market
+Revenue for farmers
+Mandi Prices, Sell Signal AI, RAW vs. VAP Calculator, Digital Marketplace
+6 Weeks
+Phase 3 — Automation
+Smart farming
+IoT Dashboard, Auto-Order Fertiliser, Irrigation Scheduler, Photo Diagnosis
+8 Weeks
+Phase 4 — Commerce
+End-to-end commerce
+Payments, Contracts, Logistics (Uber/Porter), Shipment Tracking
+6 Weeks
+Phase 5 — Finance &amp; Community
+Sustainability
+Credit Score, Loan Marketplace, Insurance, Subsidies, Community Forum
+6 Weeks
+
+
+
+
+
+8. Non-Functional Requirements
+
+
+App must load core screens within 2 seconds on 3G connectionPerformance: 
+
+
+99.5% uptime. Critical alerts (weather, sensor) must work even during partial outagesAvailability: 
+
+
+Architecture must support 1M concurrent users without re-architectureScalability: 
+
+
+All financial transactions encrypted (TLS 1.3). OTP-based auth. No plain-text passwords storedSecurity: 
+
+
+Full voice navigation. High-contrast mode. Minimum font size 16pxAccessibility: 
+
+
+Farmer data not shared with third parties without explicit consent. PDPA/DPDP compliantData Privacy: 
+
+
+Core crop guides, voice assistant, and recent sensor data available without internetOffline First: 
+
+
+
+
+
+9. Success Metrics (KPIs)
+Metric
+Target — 6 Months
+Target — 12 Months
+Monthly Active Farmers
+50,000
+500,000
+Crops Planted Using Recommendations
+30%
+65%
+Avg. Income Increase per Farmer
++15%
++30%
+Marketplace GMV
+Rs. 5 Crore/month
+Rs. 50 Crore/month
+Auto-Orders Fulfilled (Fertiliser)
+80% success rate
+95% success rate
+Sell Signal Accuracy (vs. 30-day avg)
+&gt;70%
+&gt;80%
+Voice Interaction Usage
+60% of daily active users
+80% of daily active users
+Logistics Bookings/Month
+5,000
+80,000
+
+
+
+
+
+
+Agrimate — Built for Every Farmer. Powered by AI.
+
+PRD Version 1.0 — Ready for Antigravity + Ralph Loop + CodeRabbit Workflow
+
+

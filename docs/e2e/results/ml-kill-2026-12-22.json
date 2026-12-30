@@ -1,0 +1,77 @@
+{
+  "scenario": "ml-kill",
+  "checks": [
+    {
+      "scenario": "ml-kill",
+      "name": "reader process killed with the upload in flight",
+      "ok": true,
+      "detail": "pid 17520"
+    },
+    {
+      "scenario": "ml-kill",
+      "name": "the page shows an error (not a blank page or an endless spinner)",
+      "ok": true,
+      "detail": "2718 ms after click: \"Could not connect to the card reader. Check your internet connection and try again.\""
+    },
+    {
+      "scenario": "ml-kill",
+      "name": "the error says what to do next (try again / later)",
+      "ok": true,
+      "detail": "\"Could not connect to the card reader. Check your internet connection and try again.\""
+    },
+    {
+      "scenario": "ml-kill",
+      "name": "the error is in words a farmer can use (no URL or \"ML service\")",
+      "ok": true,
+      "detail": "\"Could not connect to the card reader. Check your internet connection and try again.\""
+    },
+    {
+      "scenario": "ml-kill",
+      "name": "the button is usable again (retry without reloading)",
+      "ok": true,
+      "detail": "Make my plan"
+    },
+    {
+      "scenario": "ml-kill",
+      "name": "backend and database unaffected: /health 200, db true",
+      "ok": true,
+      "detail": "200 {\"status\":\"OK\",\"db\":true,\"sms\":\"demo\",\"demo\":true}"
+    },
+    {
+      "scenario": "ml-kill",
+      "name": "backend still serves the marketplace feed",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "scenario": "ml-kill",
+      "name": "web app still serves pages",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "scenario": "ml-kill",
+      "name": "after the reader restarts, the same page gets a plan (no reload)",
+      "ok": true,
+      "detail": "reader up in 3171 ms, plan status plan"
+    },
+    {
+      "scenario": "ml-kill",
+      "name": "no uncaught page error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "ml-kill",
+      "name": "page opened while the reader is down: it says so",
+      "ok": true,
+      "detail": "\"Could not connect to the card reader. Check your internet connection and try again.\""
+    },
+    {
+      "scenario": "ml-kill",
+      "name": "page opened while the reader was down recovers by itself once it is back (no manual reload)",
+      "ok": true,
+      "detail": "button enabled"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# Allowlist: nothing enters the build context unless it is listed here, so a stray .env, .git,
+# .next build output, e2e screenshot or key file can never end up in an image layer.
+*
+!package.json
+!package-lock.json
+!tsconfig.json
+!next.config.ts
+!postcss.config.mjs
+!public
+!src
+# Even inside an allowed directory:
+**/*.test.ts
+**/*.test.tsx
+**/.env*
+**/*.pem
+**/*.key

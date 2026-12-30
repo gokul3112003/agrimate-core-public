@@ -1,0 +1,15 @@
+# Allowlist: nothing enters the build context unless it is listed here, so a stray .env, .git,
+# coverage report, key file or test fixture can never end up in an image layer.
+*
+!package.json
+!package-lock.json
+!tsconfig.json
+!src
+!migrations
+!docker-entrypoint.sh
+# Even inside an allowed directory:
+**/*.test.ts
+**/*.spec.ts
+**/.env*
+**/*.pem
+**/*.key

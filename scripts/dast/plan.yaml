@@ -1,0 +1,53 @@
+# ZAP automation plan. scripts/dast/scan.py puts the addresses in and runs it.
+env:
+  contexts:
+    - name: agrimate
+      urls: ["${WEB}", "${API}", "${ML}"]
+      includePaths: ["${WEB}.*", "${API}.*", "${ML}.*"]
+      # The website's compiled files are only fetched, not attacked: they take no input, and one browser per file
+      # and attack made up most of the scan. "Flexible" below lets the crawler's browser still load them.
+      excludePaths: ["${API}/auth/sign-out.*", "${WEB}/_next/.*"]
+  parameters: { failOnError: true, failOnWarning: false, progressToStdout: true }
+jobs:
+  - type: script
+    parameters: { action: add, type: httpsender, engine: "ECMAScript : Graal.js", name: answers, source: /zap/dast/answers.js }
+  - type: replacer
+    parameters: { deleteAllRules: true }
+    rules:
+      # The rate limits stay on. The scan comes from thousands of addresses, as a real attack would.
+      - { description: address, url: "${API}/.*", matchType: req_header, matchString: X-Forwarded-For, matchRegex: false, replacementString: "2001:db8:0:SCANNER::1" }
+      - { description: which, url: "${API}/.*", matchType: req_header_str, matchString: SCANNER, matchRegex: false, tokenProcessing: true, replacementString: "{{RINT|1|9999}}" }
+  - type: openapi
+    parameters: { apiFile: /zap/wrk/api.yaml, targetUrl: "${API}", context: agrimate }
+  - type: openapi
+    parameters: { apiUrl: "${ML}/openapi.json", targetUrl: "${ML}", context: agrimate }
+  - type: spider
+    parameters: { context: agrimate, url: "${WEB}", maxDuration: 2 }
+  - type: spiderAjax
+    parameters: { context: agrimate, url: "${WEB}", maxDuration: 3, browserId: firefox-headless, numberOfBrowsers: 1, scopeCheck: Flexible }
+  - type: passiveScan-wait
+    parameters: { maxDuration: 5 }
+  - type: activeScan
+    parameters: { context: agrimate, maxScanDurationInMins: 60, threadPerHost: 4 }  # scan.py fails when it runs out
+    policyDefinition:
+      rules:
+        # "HTTP Only Site" asks the same port for HTTPS. These ports speak HTTP by design and only to this machine: HTTPS
+        # is the proxy in front of them, which is not part of this scan. scripts/tests/test_dast.py checks that the ports
+        # stay closed to everyone else. The rule could not check it: it is silent where localhost has one address, and
+        # reports a refused connection where it has two (::1, as on Google's build machines).
+        - { id: 10106, name: HTTP Only Site, threshold: "off" }
+  - type: passiveScan-wait
+    parameters: { maxDuration: 5 }
+  - type: report
+    parameters: { template: traditional-json, reportDir: /zap/wrk, reportFile: report.json }
+    risks: [high, medium, low, info]
+  # A scan that saw nothing has nothing to report, so it has to prove that it was signed in and got through.
+  # answers.js counts for these tests. They come after the report, because a failed test ends the plan.
+  - type: passiveScan-wait
+    parameters: { maxDuration: 5 }
+    tests:
+      - { name: the API saved what the signed-in scan sent, type: stats, site: "${API}", statistic: dast.code.201, operator: ">=", value: 100, onFail: error }
+      - { name: the website answered, type: stats, site: "${WEB}", statistic: dast.code.200, operator: ">=", value: 1000, onFail: error }
+      - { name: the card reader answered, type: stats, site: "${ML}", statistic: dast.code.200, operator: ">=", value: 50, onFail: error }
+  - type: exitStatus
+    parameters: { okExitValue: 0, errorExitValue: 1, warnExitValue: 0 }

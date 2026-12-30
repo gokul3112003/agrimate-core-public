@@ -1,0 +1,14 @@
+[
+  {
+    "rule": "40014-2",
+    "url": "[^?]*/api/(listings(/mine)?|me/data)",
+    "param": "crop_type",
+    "reason": "a crop name comes back in the listing feed, in the farmer's own list and in the export of their data as it was typed; ZAP names the one it reads first. It is JSON with nosniff, and the page shows it as text, never as HTML (React, and the page's CSP allows no inline script)"
+  },
+  {
+    "rule": "100000",
+    "url": "[^?]*/api/transcribe/?",
+    "param": "status 503",
+    "reason": "speech to text is an experiment that is off unless its model is installed, and the card reader says so with 503"
+  }
+]

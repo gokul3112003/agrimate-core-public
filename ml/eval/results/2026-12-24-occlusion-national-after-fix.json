@@ -1,0 +1,350 @@
+{
+ "note": "SYNTHETIC cards (ADR-0003): smudges painted on purpose, see ml/eval/occlusion_sweep.py.",
+ "layout": "national",
+ "reader": "offline-reader/0.3",
+ "tau": 0.8,
+ "seeds": [
+  5400000,
+  5400015
+ ],
+ "cards_painted": 13,
+ "summary": {
+  "last_digit grey=110 a=0.6": {
+   "values": 38,
+   "read_right": 15,
+   "read_wrong": 0,
+   "check_refused": 8,
+   "parser_refused": 15
+  },
+  "lower_half grey=110 a=0.6": {
+   "values": 38,
+   "read_right": 13,
+   "read_wrong": 0,
+   "check_refused": 25,
+   "parser_refused": 0
+  },
+  "wide grey=110 a=0.6": {
+   "values": 38,
+   "read_right": 13,
+   "read_wrong": 0,
+   "check_refused": 22,
+   "parser_refused": 3
+  },
+  "last_digit grey=140 a=0.6": {
+   "values": 38,
+   "read_right": 27,
+   "read_wrong": 0,
+   "check_refused": 3,
+   "parser_refused": 8
+  },
+  "lower_half grey=140 a=0.6": {
+   "values": 38,
+   "read_right": 5,
+   "read_wrong": 0,
+   "check_refused": 33,
+   "parser_refused": 0
+  },
+  "wide grey=140 a=0.6": {
+   "values": 38,
+   "read_right": 6,
+   "read_wrong": 0,
+   "check_refused": 32,
+   "parser_refused": 0
+  },
+  "last_digit grey=165 a=0.6": {
+   "values": 38,
+   "read_right": 28,
+   "read_wrong": 0,
+   "check_refused": 6,
+   "parser_refused": 4
+  },
+  "lower_half grey=165 a=0.6": {
+   "values": 38,
+   "read_right": 8,
+   "read_wrong": 0,
+   "check_refused": 30,
+   "parser_refused": 0
+  },
+  "wide grey=165 a=0.6": {
+   "values": 38,
+   "read_right": 0,
+   "read_wrong": 0,
+   "check_refused": 37,
+   "parser_refused": 1
+  },
+  "last_digit grey=250 a=0.6": {
+   "values": 38,
+   "read_right": 2,
+   "read_wrong": 0,
+   "check_refused": 25,
+   "parser_refused": 11
+  },
+  "lower_half grey=250 a=0.6": {
+   "values": 38,
+   "read_right": 2,
+   "read_wrong": 0,
+   "check_refused": 33,
+   "parser_refused": 3
+  },
+  "wide grey=250 a=0.6": {
+   "values": 38,
+   "read_right": 0,
+   "read_wrong": 0,
+   "check_refused": 28,
+   "parser_refused": 10
+  },
+  "last_digit grey=110 a=0.75": {
+   "values": 38,
+   "read_right": 0,
+   "read_wrong": 0,
+   "check_refused": 18,
+   "parser_refused": 20
+  },
+  "lower_half grey=110 a=0.75": {
+   "values": 38,
+   "read_right": 0,
+   "read_wrong": 0,
+   "check_refused": 37,
+   "parser_refused": 1
+  },
+  "wide grey=110 a=0.75": {
+   "values": 38,
+   "read_right": 0,
+   "read_wrong": 0,
+   "check_refused": 24,
+   "parser_refused": 14
+  },
+  "last_digit grey=140 a=0.75": {
+   "values": 38,
+   "read_right": 12,
+   "read_wrong": 0,
+   "check_refused": 9,
+   "parser_refused": 17
+  },
+  "lower_half grey=140 a=0.75": {
+   "values": 38,
+   "read_right": 1,
+   "read_wrong": 0,
+   "check_refused": 36,
+   "parser_refused": 1
+  },
+  "wide grey=140 a=0.75": {
+   "values": 38,
+   "read_right": 0,
+   "read_wrong": 0,
+   "check_refused": 23,
+   "parser_refused": 15
+  },
+  "last_digit grey=165 a=0.75": {
+   "values": 38,
+   "read_right": 7,
+   "read_wrong": 0,
+   "check_refused": 21,
+   "parser_refused": 10
+  },
+  "lower_half grey=165 a=0.75": {
+   "values": 38,
+   "read_right": 7,
+   "read_wrong": 0,
+   "check_refused": 30,
+   "parser_refused": 1
+  },
+  "wide grey=165 a=0.75": {
+   "values": 38,
+   "read_right": 0,
+   "read_wrong": 0,
+   "check_refused": 24,
+   "parser_refused": 14
+  },
+  "last_digit grey=250 a=0.75": {
+   "values": 38,
+   "read_right": 1,
+   "read_wrong": 0,
+   "check_refused": 18,
+   "parser_refused": 19
+  },
+  "lower_half grey=250 a=0.75": {
+   "values": 38,
+   "read_right": 0,
+   "read_wrong": 0,
+   "check_refused": 34,
+   "parser_refused": 4
+  },
+  "wide grey=250 a=0.75": {
+   "values": 38,
+   "read_right": 0,
+   "read_wrong": 0,
+   "check_refused": 15,
+   "parser_refused": 23
+  },
+  "last_digit grey=110 a=0.88": {
+   "values": 38,
+   "read_right": 0,
+   "read_wrong": 0,
+   "check_refused": 13,
+   "parser_refused": 25
+  },
+  "lower_half grey=110 a=0.88": {
+   "values": 38,
+   "read_right": 0,
+   "read_wrong": 0,
+   "check_refused": 30,
+   "parser_refused": 8
+  },
+  "wide grey=110 a=0.88": {
+   "values": 38,
+   "read_right": 0,
+   "read_wrong": 0,
+   "check_refused": 14,
+   "parser_refused": 24
+  },
+  "last_digit grey=140 a=0.88": {
+   "values": 38,
+   "read_right": 0,
+   "read_wrong": 0,
+   "check_refused": 13,
+   "parser_refused": 25
+  },
+  "lower_half grey=140 a=0.88": {
+   "values": 38,
+   "read_right": 1,
+   "read_wrong": 0,
+   "check_refused": 29,
+   "parser_refused": 8
+  },
+  "wide grey=140 a=0.88": {
+   "values": 38,
+   "read_right": 0,
+   "read_wrong": 0,
+   "check_refused": 12,
+   "parser_refused": 26
+  },
+  "last_digit grey=165 a=0.88": {
+   "values": 38,
+   "read_right": 1,
+   "read_wrong": 0,
+   "check_refused": 12,
+   "parser_refused": 25
+  },
+  "lower_half grey=165 a=0.88": {
+   "values": 38,
+   "read_right": 0,
+   "read_wrong": 0,
+   "check_refused": 21,
+   "parser_refused": 17
+  },
+  "wide grey=165 a=0.88": {
+   "values": 38,
+   "read_right": 0,
+   "read_wrong": 0,
+   "check_refused": 14,
+   "parser_refused": 24
+  },
+  "last_digit grey=250 a=0.88": {
+   "values": 38,
+   "read_right": 0,
+   "read_wrong": 0,
+   "check_refused": 14,
+   "parser_refused": 24
+  },
+  "lower_half grey=250 a=0.88": {
+   "values": 38,
+   "read_right": 0,
+   "read_wrong": 0,
+   "check_refused": 19,
+   "parser_refused": 19
+  },
+  "wide grey=250 a=0.88": {
+   "values": 38,
+   "read_right": 0,
+   "read_wrong": 0,
+   "check_refused": 7,
+   "parser_refused": 31
+  },
+  "last_digit grey=110 a=0.95": {
+   "values": 38,
+   "read_right": 0,
+   "read_wrong": 0,
+   "check_refused": 15,
+   "parser_refused": 23
+  },
+  "lower_half grey=110 a=0.95": {
+   "values": 38,
+   "read_right": 0,
+   "read_wrong": 0,
+   "check_refused": 29,
+   "parser_refused": 9
+  },
+  "wide grey=110 a=0.95": {
+   "values": 38,
+   "read_right": 0,
+   "read_wrong": 0,
+   "check_refused": 0,
+   "parser_refused": 38
+  },
+  "last_digit grey=140 a=0.95": {
+   "values": 38,
+   "read_right": 0,
+   "read_wrong": 0,
+   "check_refused": 11,
+   "parser_refused": 27
+  },
+  "lower_half grey=140 a=0.95": {
+   "values": 38,
+   "read_right": 0,
+   "read_wrong": 0,
+   "check_refused": 25,
+   "parser_refused": 13
+  },
+  "wide grey=140 a=0.95": {
+   "values": 38,
+   "read_right": 0,
+   "read_wrong": 0,
+   "check_refused": 0,
+   "parser_refused": 38
+  },
+  "last_digit grey=165 a=0.95": {
+   "values": 38,
+   "read_right": 0,
+   "read_wrong": 0,
+   "check_refused": 8,
+   "parser_refused": 30
+  },
+  "lower_half grey=165 a=0.95": {
+   "values": 38,
+   "read_right": 1,
+   "read_wrong": 0,
+   "check_refused": 17,
+   "parser_refused": 20
+  },
+  "wide grey=165 a=0.95": {
+   "values": 38,
+   "read_right": 0,
+   "read_wrong": 0,
+   "check_refused": 0,
+   "parser_refused": 38
+  },
+  "last_digit grey=250 a=0.95": {
+   "values": 38,
+   "read_right": 0,
+   "read_wrong": 0,
+   "check_refused": 10,
+   "parser_refused": 28
+  },
+  "lower_half grey=250 a=0.95": {
+   "values": 38,
+   "read_right": 0,
+   "read_wrong": 0,
+   "check_refused": 12,
+   "parser_refused": 26
+  },
+  "wide grey=250 a=0.95": {
+   "values": 38,
+   "read_right": 0,
+   "read_wrong": 0,
+   "check_refused": 0,
+   "parser_refused": 38
+  }
+ },
+ "wrong": []
+}

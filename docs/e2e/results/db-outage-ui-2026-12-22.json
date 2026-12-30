@@ -1,0 +1,35 @@
+{
+  "scenario": "db-outage-ui",
+  "checks": [
+    {
+      "scenario": "db-outage-ui",
+      "name": "database down: the marketplace page still renders (not blank, not a crash page)",
+      "ok": true,
+      "detail": "415 characters"
+    },
+    {
+      "scenario": "db-outage-ui",
+      "name": "database down: the page does not sign the farmer out",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "db-outage-ui",
+      "name": "database down: posting a listing shows an error message",
+      "ok": true,
+      "detail": "[\"The service is not available right now. Please try again in a minute. (HTTP 503)\",\"Listings could not be loaded: The service is not available right now. Please try again in a minute. (HTTP 503)\",\"Th"
+    },
+    {
+      "scenario": "db-outage-ui",
+      "name": "database back: the same page and sign-in work again without a new code",
+      "ok": true,
+      "detail": "health ok 161 ms after start"
+    },
+    {
+      "scenario": "db-outage-ui",
+      "name": "no uncaught page error",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

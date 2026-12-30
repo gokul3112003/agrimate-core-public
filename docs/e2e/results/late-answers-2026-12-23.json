@@ -1,0 +1,41 @@
+{
+  "scenario": "late-answers",
+  "checks": [
+    {
+      "scenario": "late-answers",
+      "name": "an ended session is still signed out when a page loads",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "late-answers",
+      "name": "signed out while /auth/me (200) runs: stays signed out",
+      "ok": true,
+      "detail": "answer 200"
+    },
+    {
+      "scenario": "late-answers",
+      "name": "new sign-in while an ended session's /auth/me (401) runs: the new session stays",
+      "ok": true,
+      "detail": "answer 401"
+    },
+    {
+      "scenario": "late-answers",
+      "name": "another farmer signs in while the first one's /auth/me (200) runs: the new session stays",
+      "ok": true,
+      "detail": "answer 200"
+    },
+    {
+      "scenario": "late-answers",
+      "name": "new sign-in while an ended session's listings request (401) runs: the new session stays",
+      "ok": true,
+      "detail": "answer 401"
+    },
+    {
+      "scenario": "late-answers",
+      "name": "another farmer signs in while a profile save (200) runs: not shown under the first one's name",
+      "ok": true,
+      "detail": "answer 200"
+    }
+  ]
+}

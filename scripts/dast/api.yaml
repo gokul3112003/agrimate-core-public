@@ -1,0 +1,98 @@
+# The Node API as the web scanner sees it: every route of backend/src with a request that works.
+# scripts/tests/test_dast.py fails when a route is missing here or no longer exists.
+# The words in capitals are filled in by scripts/dast/scan.py.
+openapi: 3.0.3
+info: { title: AGRIMATE API, version: "1" }
+paths:
+  /health: { get: { responses: { "200": { description: ok } } } }
+  /metrics: { get: { responses: { "404": { description: closed without a token } } } }
+  /auth/config: { get: { responses: { "200": { description: ok } } } }
+  /auth/send-otp:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, properties: { phoneNumber: { type: string }, noticeVersion: { type: string }, adult: { type: boolean } } }
+            example: { phoneNumber: "OTHER_PHONE", noticeVersion: "NOTICE_VERSION", adult: true }
+      responses: { "200": { description: ok } }
+  /auth/verify-otp:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, properties: { phoneNumber: { type: string }, otp: { type: string }, noticeVersion: { type: string }, adult: { type: boolean } } }
+            example: { phoneNumber: "OTHER_PHONE", otp: "000000", noticeVersion: "NOTICE_VERSION", adult: true }
+      responses: { "200": { description: ok } }
+  /auth/me: { get: { responses: { "200": { description: ok } } } }
+  /auth/reauth/send-otp: { post: { responses: { "200": { description: ok } } } }
+  /auth/reauth/verify-otp:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, properties: { otp: { type: string } } }
+            example: { otp: "000000" }
+      responses: { "200": { description: ok } }
+  /api/me:
+    get: { responses: { "200": { description: ok } } }
+    patch:
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, properties: { full_name: { type: string }, preferred_language: { type: string }, village: { type: string }, district: { type: string }, state: { type: string } } }
+            example: { full_name: Scan Farmer, preferred_language: en, village: Irugur, district: Coimbatore, state: Tamil Nadu }
+      responses: { "200": { description: ok } }
+  /api/me/data: { get: { responses: { "200": { description: ok } } } }
+  /api/me/sessions: { get: { responses: { "200": { description: ok } } } }
+  /api/listings:
+    get:
+      parameters:
+        - { name: limit, in: query, schema: { type: string }, example: "20" }
+        - { name: before, in: query, schema: { type: string }, example: "2026-12-01T00:00:00Z" }
+      responses: { "200": { description: ok } }
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, properties: { crop_type: { type: string }, quantity_kg: { type: number }, price_per_kg: { type: number } } }
+            example: { crop_type: Paddy, quantity_kg: 100, price_per_kg: 25 }
+      responses: { "201": { description: ok } }
+  /api/listings/mine: { get: { responses: { "200": { description: ok } } } }
+  /api/listings/{id}:
+    patch:
+      parameters: [{ name: id, in: path, required: true, schema: { type: string }, example: LISTING_ID }]
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, properties: { quantity_kg: { type: number }, price_per_kg: { type: number } } }
+            example: { quantity_kg: 90, price_per_kg: 26 }
+      responses: { "200": { description: ok } }
+  /api/listings/{id}/status:
+    post:
+      parameters: [{ name: id, in: path, required: true, schema: { type: string }, example: LISTING_ID }]
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, properties: { status: { type: string } } }
+            example: { status: PENDING_SALE }
+      responses: { "200": { description: ok } }
+  /api/inputs: { get: { responses: { "200": { description: ok } } } }
+  /api/inputs/order:
+    post:
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, properties: { input_id: { type: string }, quantity: { type: integer } } }
+            example: { input_id: INPUT_ID, quantity: 1 }
+      responses: { "201": { description: ok } }
+  /api/inputs/orders/mine: { get: { responses: { "200": { description: ok } } } }
+  /api/inputs/orders/{id}/cancel:
+    post:
+      parameters: [{ name: id, in: path, required: true, schema: { type: string }, example: ORDER_ID }]
+      responses: { "200": { description: ok } }
+# These end the scanner's own session or erase its account, so it never calls them. backend/tests covers them.
+x-not-scanned:
+  - POST /auth/sign-out
+  - POST /auth/sign-out-all
+  - DELETE /api/me
+  - DELETE /api/me/sessions/{id}

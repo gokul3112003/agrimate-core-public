@@ -1,0 +1,57 @@
+// Captures the frames of docs/img/demo.gif: phone-width viewport, the soil flow end to end.
+// node frontend/e2e/capture-demo.cjs <out-dir>  (stack running, demo sign-in on). Each frame is
+// fNN_<ms>.png, where <ms> is how long it shows; the ffmpeg line is in docs/img/README.md.
+const { chromium } = require('playwright');
+const path = require('path');
+const BASE = process.env.BASE_URL || 'http://localhost:3001';
+const OUT = process.argv[2];
+const CARD = path.resolve(__dirname, '../../ml/samples/synthetic-card-3-p2o5.jpg');
+let n = 0;
+(async () => {
+    const browser = await chromium.launch();
+    const page = await (await browser.newContext({ viewport: { width: 412, height: 800 }, deviceScaleFactor: 1 })).newPage();
+    const shot = async (dur) => { n += 1; await page.waitForTimeout(250); await page.screenshot({ path: path.join(OUT, `f${String(n).padStart(2, '0')}_${dur}.png`) }); };
+    await page.goto(`${BASE}/sign-in?next=/soil-report`);
+    const banner = page.getByTestId('demo-banner');
+    await banner.waitFor();
+    const code = ((await banner.innerText()).match(/code\s+(\d{6})/) || [])[1];
+    await banner.getByRole('button').nth(1).click();
+    await shot(1500);
+    await page.getByRole('button', { name: 'Send code' }).click();
+    await page.getByLabel(/6-digit code/).fill(code);
+    await shot(1200);
+    await page.getByRole('button', { name: 'Sign in' }).click();
+    await page.waitForURL(/soil-report/);
+    await page.locator('#profile option').first().waitFor({ state: 'attached' });
+    await shot(1800);
+    await page.setInputFiles('#file', CARD);
+    await page.getByRole('button', { name: 'Make my plan' }).scrollIntoViewIfNeeded();
+    await shot(1500);
+    await page.getByRole('button', { name: 'Make my plan' }).click();
+    const result = page.getByTestId('plan-result');
+    await result.waitFor({ timeout: 120000 });
+    await result.evaluate((el) => el.scrollIntoView({ block: 'start' }));
+    await shot(3500);
+    await page.getByTestId('reader-panel').locator('summary').click();
+    await page.getByTestId('reader-panel').evaluate((el) => el.scrollIntoView({ block: 'start' }));
+    await shot(2500);
+    await page.goto(`${BASE}/soil-report`);
+    await page.locator('#profile option').first().waitFor({ state: 'attached' });
+    await page.getByRole('button', { name: 'Type the values instead' }).click();
+    await page.getByLabel('N (kg/ha)').fill('240');
+    await page.getByLabel('P₂O₅ (kg/ha)').fill('40');
+    await page.getByLabel('N (kg/ha)').scrollIntoViewIfNeeded();
+    await shot(1800);
+    await page.getByRole('button', { name: 'Make my plan' }).click();
+    await result.waitFor();
+    await result.evaluate((el) => el.scrollIntoView({ block: 'start' }));
+    await shot(3000);
+    await page.getByLabel('potassium value').fill('250');
+    await shot(1200);
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.locator('[data-testid="plan-result"][data-status="plan"]').waitFor();
+    await result.evaluate((el) => el.scrollIntoView({ block: 'start' }));
+    await shot(4000);
+    await browser.close();
+    console.log(`${n} frames in ${OUT}`);
+})().catch((e) => { console.error(e); process.exit(1); });

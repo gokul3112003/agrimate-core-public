@@ -1,0 +1,43 @@
+# Google Cloud Build: every job of .github/workflows/ci.yml, plus the production stack in a real browser.
+# Independent of GitHub Actions, which refuses to start a job here (billing).
+# Setup, cost and how to run it on your own machine: docs/CLOUD_BUILD.md
+#
+# Nothing is pushed or deployed from here, and the build uses no secret.
+steps:
+  # Node for the api step, which runs on the Postgres image to have a real database next to it.
+  - id: node
+    name: node:22-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e
+    waitFor: ["-"]
+    entrypoint: cp
+    args: [-a, /usr/local/bin, /usr/local/lib, /node/]
+    volumes: [{name: node, path: /node}]
+
+  - id: api
+    name: postgres:16-bookworm@sha256:13549a9e842d6c688c77087e518976f54fa998fb961eeb642e9f86ff0af27caa
+    waitFor: [node]
+    entrypoint: bash
+    args: [scripts/cloudbuild_checks.sh, api]
+    volumes: [{name: node, path: /node}]
+
+  - id: web
+    name: node:22-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e
+    waitFor: ["-"]
+    entrypoint: bash
+    args: [scripts/cloudbuild_checks.sh, web]
+
+  # The base image of ml/Dockerfile: the tests run on the Python and the Debian that ship.
+  - id: reader
+    name: python:3.12-slim@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+    waitFor: ["-"]
+    entrypoint: bash
+    args: [scripts/cloudbuild_checks.sh, reader]
+
+  - id: stack
+    name: gcr.io/cloud-builders/docker
+    waitFor: ["-"]
+    entrypoint: bash
+    args: [scripts/cloudbuild_stack.sh]
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+timeout: 7200s

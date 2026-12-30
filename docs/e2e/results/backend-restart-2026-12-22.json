@@ -1,0 +1,101 @@
+{
+  "scenario": "backend-restart",
+  "checks": [
+    {
+      "scenario": "backend-restart",
+      "name": "two farmers signed in",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "scenario": "backend-restart",
+      "name": "SIGTERM: the API is really gone (connection refused)",
+      "ok": true,
+      "detail": "ECONNREFUSED, stopped in 1671 ms"
+    },
+    {
+      "scenario": "backend-restart",
+      "name": "stop: back and healthy",
+      "ok": true,
+      "detail": "start to healthy 680 ms, total downtime 2262 ms"
+    },
+    {
+      "scenario": "backend-restart",
+      "name": "stop: downtime under 15 s",
+      "ok": true,
+      "detail": "2262 ms"
+    },
+    {
+      "scenario": "backend-restart",
+      "name": "stop: no request got a 5xx or garbled answer (only clean refusals while it was down)",
+      "ok": true,
+      "detail": "{\"ok\":40,\"refused\":8,\"reset\":0,\"other\":0}"
+    },
+    {
+      "scenario": "backend-restart",
+      "name": "stop: both farmers' tokens still work after the restart (sessions are in Postgres)",
+      "ok": true,
+      "detail": "200, 200"
+    },
+    {
+      "scenario": "backend-restart",
+      "name": "stop: listing and input request are still there",
+      "ok": true,
+      "detail": "200, 200"
+    },
+    {
+      "scenario": "backend-restart",
+      "name": "stop: no session was lost or duplicated",
+      "ok": true,
+      "detail": "1 before, 1 after"
+    },
+    {
+      "scenario": "backend-restart",
+      "name": "kill -9: the API is really gone (connection refused)",
+      "ok": true,
+      "detail": "ECONNREFUSED, stopped in 1765 ms"
+    },
+    {
+      "scenario": "backend-restart",
+      "name": "kill: back and healthy",
+      "ok": true,
+      "detail": "start to healthy 672 ms, total downtime 2345 ms"
+    },
+    {
+      "scenario": "backend-restart",
+      "name": "kill: downtime under 15 s",
+      "ok": true,
+      "detail": "2345 ms"
+    },
+    {
+      "scenario": "backend-restart",
+      "name": "kill: no request got a 5xx or garbled answer (only clean refusals while it was down)",
+      "ok": true,
+      "detail": "{\"ok\":40,\"refused\":8,\"reset\":0,\"other\":0}"
+    },
+    {
+      "scenario": "backend-restart",
+      "name": "kill: both farmers' tokens still work after the restart (sessions are in Postgres)",
+      "ok": true,
+      "detail": "200, 200"
+    },
+    {
+      "scenario": "backend-restart",
+      "name": "kill: listing and input request are still there",
+      "ok": true,
+      "detail": "200, 200"
+    },
+    {
+      "scenario": "backend-restart",
+      "name": "kill: no session was lost or duplicated",
+      "ok": true,
+      "detail": "1 before, 1 after"
+    },
+    {
+      "scenario": "backend-restart",
+      "name": "a sign-out done after the restarts still ends the session on the server",
+      "ok": true,
+      "detail": "200, then 401"
+    }
+  ]
+}

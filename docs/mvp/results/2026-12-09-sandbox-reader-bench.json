@@ -1,0 +1,79 @@
+{
+  "config": {
+    "engine": "rapidocr",
+    "image": "synthetic-card-3-p2o5.jpg",
+    "image_size": [
+      1038,
+      1042
+    ],
+    "models": {
+      "engine": "rapidocr",
+      "models": {
+        "PP-OCRv6_det_small.onnx": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f",
+        "PP-OCRv6_rec_small.onnx": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884",
+        "ch_ppocr_mobile_v2.0_cls_mobile.onnx": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c"
+      },
+      "version": "3.10.0"
+    },
+    "threads": "all"
+  },
+  "date": "2026-12-09",
+  "host": {
+    "cpu_model": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "git_sha": null,
+    "hostname": "benchmark-host",
+    "in_container": true,
+    "kernel": "6.18.44-fc-v1422",
+    "logical_cpus": 4,
+    "onnxruntime": "1.32.0",
+    "os": "Linux",
+    "python": "3.12.16",
+    "ram_gib": 15.71,
+    "wsl": false
+  },
+  "metrics": {
+    "end_to_end": {
+      "max_ms": 3422.8959,
+      "mean_ms": 2315.3969,
+      "min_ms": 1796.2271,
+      "n": 300,
+      "p50_ms": 2283.8865,
+      "p95_ms": 2748.0592,
+      "p99_ms": 2914.3563
+    },
+    "max_rss_mib": 747.0,
+    "ocr": {
+      "max_ms": 5614.5888,
+      "mean_ms": 2337.0975,
+      "min_ms": 1768.4812,
+      "n": 300,
+      "p50_ms": 2312.02,
+      "p95_ms": 2736.0447,
+      "p99_ms": 3053.6065
+    },
+    "parse": {
+      "max_ms": 15.9738,
+      "mean_ms": 8.3868,
+      "min_ms": 7.7995,
+      "n": 300,
+      "p50_ms": 8.0014,
+      "p95_ms": 9.6478,
+      "p99_ms": 15.7567
+    },
+    "preprocess": {
+      "max_ms": 85.8597,
+      "mean_ms": 45.1489,
+      "min_ms": 33.0541,
+      "n": 300,
+      "p50_ms": 44.7843,
+      "p95_ms": 53.7429,
+      "p99_ms": 62.3143
+    }
+  },
+  "protocol": {
+    "headline": "p95",
+    "min_runs": 300,
+    "warmup": 30
+  },
+  "what": "reader-rapidocr-tall"
+}

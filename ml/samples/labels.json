@@ -1,0 +1,521 @@
+{
+ "synthetic-card-1.jpg": {
+  "damage": {
+   "blur_sigma": 0.72,
+   "glare": true,
+   "jpeg_quality": 62,
+   "light": [
+    0.76,
+    1.0
+   ],
+   "noise_sigma": 6.41,
+   "rotation_deg": 0.26,
+   "width": 1076
+  },
+  "fields": {
+   "ec": {
+    "kg_ha": null,
+    "label": "EC",
+    "legible": true,
+    "rating": "Normal",
+    "unit": "dS/m",
+    "value": 0.13,
+    "value_text": "0.13"
+   },
+   "nitrogen": {
+    "kg_ha": 277.0,
+    "label": "Available N",
+    "legible": true,
+    "rating": "Low",
+    "unit": "Kg/Ha",
+    "value": 277.0,
+    "value_text": "277"
+   },
+   "organic_carbon": {
+    "kg_ha": null,
+    "label": "OC",
+    "legible": true,
+    "rating": "High",
+    "unit": "%",
+    "value": 1.09,
+    "value_text": "1.09"
+   },
+   "ph": {
+    "kg_ha": null,
+    "label": "pH",
+    "legible": true,
+    "rating": "Acidic",
+    "unit": null,
+    "value": 6.0,
+    "value_text": "6.0"
+   },
+   "phosphorus": {
+    "kg_ha": 41.5,
+    "label": "Available Phosphorus (P)",
+    "legible": true,
+    "rating": "High",
+    "unit": "kg/ha",
+    "value": 41.5,
+    "value_text": "41.5"
+   },
+   "potassium": {
+    "kg_ha": 284.0,
+    "label": "Potassium (K)",
+    "legible": true,
+    "rating": "High",
+    "unit": "kg/ha",
+    "value": 284.0,
+    "value_text": "284"
+   }
+  },
+  "generator": "synth-cards/0.1",
+  "is_soil_test_report": true,
+  "layout": {
+   "font": "LiberationSerif-Regular.ttf",
+   "font_size": 27,
+   "grid": false,
+   "sample_date": "23/07/2025",
+   "shuffled": false,
+   "swap_unit_value": false,
+   "title": "SOIL TEST REPORT",
+   "value_header": "Result"
+  },
+  "seed": 3000000
+ },
+ "synthetic-card-2.jpg": {
+  "damage": {
+   "blur_sigma": 1.07,
+   "glare": false,
+   "jpeg_quality": 80,
+   "light": [
+    0.62,
+    1.04
+   ],
+   "noise_sigma": 7.66,
+   "rotation_deg": 2.3,
+   "width": 1342
+  },
+  "fields": {
+   "ec": {
+    "kg_ha": null,
+    "label": "Electrical Conductivity (EC)",
+    "legible": true,
+    "rating": "Normal",
+    "unit": "dS/m",
+    "value": 0.67,
+    "value_text": "0.67"
+   },
+   "nitrogen": {
+    "kg_ha": 436.0,
+    "label": "Nitrogen (N)",
+    "legible": true,
+    "rating": "Medium",
+    "unit": "kg ha-1",
+    "value": 436.0,
+    "value_text": "436"
+   },
+   "organic_carbon": {
+    "kg_ha": null,
+    "label": "Organic Carbon (OC)",
+    "legible": true,
+    "rating": "Low",
+    "unit": "%",
+    "value": 0.44,
+    "value_text": "0.44"
+   },
+   "ph": {
+    "kg_ha": null,
+    "label": "Soil Reaction (pH)",
+    "legible": true,
+    "rating": "Alkaline",
+    "unit": null,
+    "value": 7.9,
+    "value_text": "7.9"
+   },
+   "phosphorus": {
+    "kg_ha": 29.0,
+    "label": "Available Phosphorus (P)",
+    "legible": true,
+    "rating": "High",
+    "unit": "kg/ha",
+    "value": 29.0,
+    "value_text": "29.0"
+   },
+   "potassium": {
+    "kg_ha": 408.8,
+    "label": "Available Potassium (K)",
+    "legible": true,
+    "rating": "High",
+    "unit": "ppm",
+    "value": 182.5,
+    "value_text": "182.5"
+   }
+  },
+  "generator": "synth-cards/0.1",
+  "is_soil_test_report": true,
+  "layout": {
+   "font": "DejaVuSans.ttf",
+   "font_size": 27,
+   "grid": true,
+   "sample_date": "28/03/2025",
+   "shuffled": false,
+   "swap_unit_value": true,
+   "title": "Soil Test Report",
+   "value_header": "Test Value"
+  },
+  "seed": 3000001
+ },
+ "synthetic-card-3-p2o5.jpg": {
+  "damage": {
+   "blur_sigma": 0.88,
+   "glare": false,
+   "jpeg_quality": 85,
+   "light": [
+    0.71,
+    0.95
+   ],
+   "noise_sigma": 5.4,
+   "rotation_deg": 3.03,
+   "width": 1038
+  },
+  "fields": {
+   "ec": {
+    "kg_ha": null,
+    "label": "EC",
+    "legible": true,
+    "rating": "Saline",
+    "unit": "dS/m",
+    "value": 1.5,
+    "value_text": "1.50"
+   },
+   "nitrogen": {
+    "kg_ha": 183.0,
+    "label": "Nitrogen (N)",
+    "legible": true,
+    "rating": "Low",
+    "unit": "kg ha-1",
+    "value": 183.0,
+    "value_text": "183"
+   },
+   "organic_carbon": {
+    "kg_ha": null,
+    "label": "OC",
+    "legible": true,
+    "rating": "Low",
+    "unit": "%",
+    "value": 0.44,
+    "value_text": "0.44"
+   },
+   "ph": {
+    "kg_ha": null,
+    "label": "pH",
+    "legible": true,
+    "rating": "Neutral",
+    "unit": null,
+    "value": 7.1,
+    "value_text": "7.1"
+   },
+   "phosphorus": {
+    "kg_ha": 20.7,
+    "label": "Available Phosphorus (P2O5)",
+    "legible": true,
+    "rating": "Medium",
+    "unit": "kg/ha",
+    "value": 47.5,
+    "value_text": "47.5"
+   },
+   "potassium": {
+    "kg_ha": 453.0,
+    "label": "Potassium (K)",
+    "legible": true,
+    "rating": "High",
+    "unit": "kg/ha",
+    "value": 453.0,
+    "value_text": "453"
+   }
+  },
+  "generator": "synth-cards/0.1",
+  "is_soil_test_report": true,
+  "layout": {
+   "font": "DejaVuSans.ttf",
+   "font_size": 30,
+   "grid": true,
+   "sample_date": "13/01/2025",
+   "shuffled": true,
+   "swap_unit_value": false,
+   "title": "Soil Test Report",
+   "value_header": "Value"
+  },
+  "seed": 3000002
+ },
+ "synthetic-card-4-stain.jpg": {
+  "damage": {
+   "blur_sigma": 0.36,
+   "glare": false,
+   "jpeg_quality": 42,
+   "light": [
+    0.66,
+    1.02
+   ],
+   "noise_sigma": 1.23,
+   "rotation_deg": 1.65,
+   "width": 1013
+  },
+  "fields": {
+   "ec": {
+    "kg_ha": null,
+    "label": "Electrical Conductivity",
+    "legible": true,
+    "rating": "Normal",
+    "unit": "dS/m",
+    "value": 0.93,
+    "value_text": "0.93"
+   },
+   "nitrogen": {
+    "kg_ha": 428.0,
+    "label": "Nitrogen (N)",
+    "legible": true,
+    "rating": "Medium",
+    "unit": "kg ha-1",
+    "value": 428.0,
+    "value_text": "428"
+   },
+   "organic_carbon": {
+    "kg_ha": null,
+    "label": "Organic Carbon",
+    "legible": true,
+    "rating": "High",
+    "unit": "%",
+    "value": 1.06,
+    "value_text": "1.06"
+   },
+   "ph": {
+    "kg_ha": null,
+    "label": "Soil Reaction (pH)",
+    "legible": true,
+    "rating": "Alkaline",
+    "unit": null,
+    "value": 7.7,
+    "value_text": "7.7"
+   },
+   "phosphorus": {
+    "kg_ha": 18.6,
+    "label": "Available P",
+    "legible": true,
+    "rating": "Medium",
+    "unit": "kg/ha",
+    "value": 18.6,
+    "value_text": "18.6"
+   },
+   "potassium": {
+    "kg_ha": 217.0,
+    "label": "Available Potassium (K)",
+    "legible": false,
+    "rating": "Medium",
+    "unit": "kg ha-1",
+    "value": 217.0,
+    "value_text": "217"
+   }
+  },
+  "generator": "synth-cards/0.1",
+  "is_soil_test_report": true,
+  "layout": {
+   "font": "LiberationSans-Regular.ttf",
+   "font_size": 28,
+   "grid": true,
+   "sample_date": "06/10/2024",
+   "shuffled": false,
+   "swap_unit_value": false,
+   "title": "SOIL HEALTH CARD",
+   "value_header": "Test Value"
+  },
+  "seed": 3000074
+ },
+ "synthetic-card-5-ppm-stain.jpg": {
+  "damage": {
+   "blur_sigma": 0.38,
+   "glare": true,
+   "jpeg_quality": 49,
+   "light": [
+    0.68,
+    1.0
+   ],
+   "noise_sigma": 6.23,
+   "rotation_deg": -1.57,
+   "width": 1010
+  },
+  "fields": {
+   "ec": {
+    "kg_ha": null,
+    "label": "Electrical Conductivity",
+    "legible": true,
+    "rating": "Normal",
+    "unit": "dS/m",
+    "value": 0.72,
+    "value_text": "0.72"
+   },
+   "nitrogen": {
+    "kg_ha": 298.0,
+    "label": "Available Nitrogen (N)",
+    "legible": true,
+    "rating": "Medium",
+    "unit": "kg/ha",
+    "value": 298.0,
+    "value_text": "298"
+   },
+   "organic_carbon": {
+    "kg_ha": null,
+    "label": "Organic Carbon",
+    "legible": true,
+    "rating": "Low",
+    "unit": "%",
+    "value": 0.18,
+    "value_text": "0.18"
+   },
+   "ph": {
+    "kg_ha": null,
+    "label": "Soil Reaction (pH)",
+    "legible": true,
+    "rating": "Acidic",
+    "unit": null,
+    "value": 5.5,
+    "value_text": "5.5"
+   },
+   "phosphorus": {
+    "kg_ha": 40.5,
+    "label": "Phosphorus (P)",
+    "legible": false,
+    "rating": "High",
+    "unit": "ppm",
+    "value": 18.1,
+    "value_text": "18.1"
+   },
+   "potassium": {
+    "kg_ha": 288.0,
+    "label": "Available K",
+    "legible": true,
+    "rating": "High",
+    "unit": "kg ha-1",
+    "value": 288.0,
+    "value_text": "288"
+   }
+  },
+  "generator": "synth-cards/0.1",
+  "is_soil_test_report": true,
+  "layout": {
+   "font": "DejaVuSans.ttf",
+   "font_size": 28,
+   "grid": true,
+   "sample_date": "23/08/2025",
+   "shuffled": false,
+   "swap_unit_value": false,
+   "title": "SOIL HEALTH CARD",
+   "value_header": "Value"
+  },
+  "seed": 3100300
+ },
+ "synthetic-card-6-lowered.jpg": {
+  "damage": {
+   "blur_sigma": 1.51,
+   "glare": true,
+   "jpeg_quality": 85,
+   "light": [
+    0.71,
+    1.03
+   ],
+   "noise_sigma": 5.19,
+   "rotation_deg": 2.64,
+   "width": 1194
+  },
+  "fields": {
+   "ec": {
+    "kg_ha": null,
+    "label": "Electrical Conductivity",
+    "legible": true,
+    "rating": "Saline",
+    "unit": "dS/m",
+    "value": 1.39,
+    "value_text": "1.39"
+   },
+   "nitrogen": {
+    "kg_ha": 395.0,
+    "label": "Available N",
+    "legible": true,
+    "rating": "Medium",
+    "unit": "kg ha-1",
+    "value": 395.0,
+    "value_text": "395"
+   },
+   "organic_carbon": {
+    "kg_ha": null,
+    "label": "Organic Carbon",
+    "legible": true,
+    "rating": "High",
+    "unit": "%",
+    "value": 1.16,
+    "value_text": "1.16"
+   },
+   "ph": {
+    "kg_ha": null,
+    "label": "pH (1:2)",
+    "legible": true,
+    "rating": "Acidic",
+    "unit": null,
+    "value": 5.7,
+    "value_text": "5.7"
+   },
+   "phosphorus": {
+    "kg_ha": 3.7,
+    "label": "Available P2O5",
+    "legible": true,
+    "rating": "Low",
+    "unit": "kg/ha",
+    "value": 8.5,
+    "value_text": "8.5"
+   },
+   "potassium": {
+    "kg_ha": 183.5,
+    "label": "Available K2O",
+    "legible": true,
+    "rating": "Medium",
+    "unit": "Kg/Ha",
+    "value": 221.0,
+    "value_text": "221"
+   }
+  },
+  "generator": "synth-cards-lowered/0.1",
+  "is_soil_test_report": true,
+  "layout": {
+   "font": "LiberationSerif-Regular.ttf",
+   "font_size": 25,
+   "grid": true,
+   "sample_date": "11/06/2024",
+   "shuffled": false,
+   "swap_unit_value": false,
+   "title": "Soil Health Card",
+   "value_header": "Test Value"
+  },
+  "seed": 2030019
+ },
+ "synthetic-not-a-report.jpg": {
+  "damage": {
+   "blur_sigma": 1.09,
+   "glare": false,
+   "jpeg_quality": 56,
+   "light": [
+    0.76,
+    1.04
+   ],
+   "noise_sigma": 3.03,
+   "rotation_deg": 1.04,
+   "width": 1229
+  },
+  "fields": {},
+  "generator": "synth-cards/0.1",
+  "is_soil_test_report": false,
+  "layout": {
+   "title": "fee_receipt"
+  },
+  "seed": 3000061
+ }
+}
