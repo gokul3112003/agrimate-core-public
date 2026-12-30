@@ -1,0 +1,181 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AgriMate · Rice planner</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f4ec;color:#173f32;font:16px/1.45 'Segoe UI',Arial,sans-serif}button,input,select,.upload{font:inherit;color:inherit;border:1px solid #c5d2c9;border-radius:10px;padding:10px 14px;background:#fff}button,.upload,summary{cursor:pointer;font-weight:600}button:hover,.upload:hover{border-color:#35735a;background:#edf5e9}button:focus-visible,input:focus,select:focus,.upload:focus-within,summary:focus{outline:3px solid #efac47;outline-offset:2px}
+header,header b,.intro,nav,.stock,.fields,.check{display:flex;align-items:center;gap:10px}header{background:#123f31;color:white;padding:13px max(5%,calc((100vw - 1050px)/2))}header b{font:700 24px Georgia,serif}#net{margin-left:auto;font-size:13px;color:#d2edc8}#lang{padding:5px 13px;color:#fff;background:transparent;border-color:#91aa95;font-size:14px}
+main{width:min(1050px,92%);margin:auto}.intro{justify-content:space-between;margin:23px 0 18px}.farm{width:26%}small{font-weight:700;letter-spacing:1.4px;font-size:11px}h1{font:600 clamp(32px,4.6vw,54px)/1.15 Georgia,serif;letter-spacing:-1px;margin:4px 0}p{margin:6px 0;color:#486456}nav{flex-wrap:wrap;margin:16px 0}nav button,.upload{font-size:14px}button[aria-pressed=true],#save{color:white;background:#185c43;border-color:#185c43}.upload{position:relative;overflow:hidden}.upload input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}section{padding:22px;background:white;border:1px solid #e0e4da;border-radius:18px;min-width:0;box-shadow:0 5px 12px #143c2f06}h2{font-size:19px;margin:0 0 14px;letter-spacing:-.4px}.sheet{border:1px dashed #b9c7b8;padding:10px;border-radius:10px;background:#fcfcf9}canvas,img{width:100%;max-height:260px;object-fit:contain}canvas:not([hidden]){display:block}#reader,#math,.hint,details,footer{font-size:14px}#reader{color:#587164}.hint{margin:10px 0}.fields>*{flex:1;min-width:0}label{display:block;font-size:14px;font-weight:600}input:not([type=checkbox]),select{width:100%;font-size:17px;padding:8px 10px;margin:5px 0 11px;font-weight:500}input[type=checkbox]{width:21px;height:21px;accent-color:#185c43;flex-shrink:0}.stock label{flex:1}.stock button{margin-top:13px;padding:8px 12px}#state:not(:empty){padding:15px;color:#81420c;background:#fff1d5;border-left:4px solid #dda23f;border-radius:6px;margin:10px 0}input[aria-invalid=true],select[aria-invalid=true]{border-color:#c55f1b;background:#fff8ec}
+.amount{background:#124633;color:#fff;padding:18px;border-radius:14px;margin:8px 0}.amount strong{display:block;font-size:36px;font-variant-numeric:tabular-nums}.amount div{font-size:15px;color:#f9dc96}table{width:100%;font-size:14px;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:11px 2px;border-bottom:1px solid #e3e9dd}th:first-child,td:first-child{text-align:left}td:nth-child(3){font-weight:700}#math{margin:14px 0}#save{width:100%}details{margin:16px 0}details p{max-width:85ch}a{color:#1b6146}footer{border-top:1px solid #d1d8cd;padding:16px 0 26px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.farm{display:none}section{padding:16px}nav>*{flex:1 1 40%;text-align:center;padding:9px 4px}#net{font-size:11px}header{gap:6px}header b{font-size:19px}header svg{width:22px}h1{font-size:32px}table{font-size:13px}.stock{gap:6px}.stock button{font-size:14px;padding:9px}.fields{gap:6px}label{font-size:13px}}
+@media print{nav,header button,#save,.farm{display:none}.grid{display:block}.amount{background:white;color:black}.amount div{color:#333}}
+</style>
+<header><b><svg viewBox="0 0 32 32" width="30" aria-hidden="true"><path fill="#f2c875" d="M16 28Q-1 26 2 8Q18 11 16 28M18 23Q14 4 31 2Q32 19 18 23"/></svg> AgriMate</b><span id="net"></span><button id="lang">தமிழ்</button></header>
+<main>
+<div class="intro"><div><small>THANJAVUR &nbsp; / &nbsp; CR 1009 &nbsp; / &nbsp; 1 ACRE</small>
+<h1 data-ta="ஒரு மூட்டையா, இரண்டா?">One bag or two?</h1>
+<p data-ta="மண் பரிசோதனை முடிவைச் சரிபார்த்து, வீட்டில் உள்ள உரத்தைக் கழித்து வாங்கும் செலவைக் கணக்கிடுங்கள்.">Check a soil report. Count what you already have. See what to buy.</p></div>
+<svg viewBox="0 0 290 95" class="farm" aria-hidden="true"><circle cx="190" cy="38" r="29" fill="#f4bc53"/><path fill="#93ad8c" d="M0 85Q94 4 290 74V95H0"/><path fill="#436f53" d="M0 95Q131 50 290 43V95"/><path fill="#194d3b" d="M0 50Q134 58 240 95H0"/><path d="M19 61L98 95M56 65L159 95M192 76L289 54M225 83L289 70" stroke="#c9d9a2" stroke-width="3"/></svg></div>
+<nav aria-label="Try a report"><button id="clear" data-ta="தெளிவான அட்டை">Clear card</button><button id="smudge" data-ta="மங்கிய அட்டை">Smudged K</button><button id="unit" data-ta="தெரியாத அலகு">Unknown P form</button><label class="upload"><span data-ta="படத்தைத் திற">Open photo</span><input type="file" id="file" accept="image/png,image/jpeg,image/webp"></label></nav>
+<div class="grid"><section><h2 data-ta="01  அளவுகளைச் சரிபார்க்கவும்">01 &nbsp; Check the readings</h2>
+<div class="sheet"><small id="source"></small><canvas width="720" height="130" id="card" aria-label="Soil test values"></canvas><img id="photo" hidden alt="Your report"><div id="reader"></div></div>
+<p class="hint" id="tip"></p>
+<div class="fields"><label>N · kg/ha<input id="n" inputmode="decimal"></label><label>P · kg/ha<input id="p" inputmode="decimal"></label><label>K · kg/ha<input id="k" inputmode="decimal"></label></div>
+<label><span data-ta="அட்டையில் பாஸ்பரஸ் வடிவம்">Phosphorus as printed</span><select id="form"><option value="">— Choose / தேர்வு —</option><option value="P">P · Elemental</option><option value="P2O5">P₂O₅ · Oxide</option></select></label>
+<label class="check"><input type="checkbox" id="review"><span data-ta="மதிப்புகள், அலகுகள், வடிவம் சரிபார்க்கப்பட்டன">I checked the values, units and form.</span></label>
+</section>
+<section><h2 data-ta="02  வாங்க வேண்டிய உரம்">02 &nbsp; Plan the purchase</h2>
+<div class="stock"><label><span data-ta="கையிருப்பு DAP (கிலோ)">DAP in stock (kg)</span><input id="stock" inputmode="decimal" value="0"></label><button id="zero">0 kg</button><button id="five">5 kg</button></div>
+<div id="state" role="status"></div><div id="result" hidden>
+<div class="amount"><small data-ta="மொத்த செலவு மதிப்பீடு">ESTIMATED PURCHASE</small><strong id="total"></strong><div id="delta"></div></div>
+<table><thead><tr><th data-ta="உரம்">Product</th><th data-ta="வயல்">Field</th><th data-ta="வாங்க">Buy</th><th data-ta="விலை">Cost</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="math"></p><button id="save" data-ta="பட்டியலைப் பதிவிறக்கவும்">Download shopping list ↓</button></div></section></div>
+<details><summary data-ta="கணக்கீடும் வரம்புகளும்">Calculation, evidence and limits</summary>
+<p>One teaching profile only · Thanjavur, Adanur black alluvial, kharif, CR 1009, 70 q/ha, 1 acre. Confirm soil series and lab method before use. Enter elemental N and K, and select the P form. Tested ranges in kg/ha are N 180–280, elemental P 16–36 and K 180–280.</p>
+<p id="eq"></p><p>Example bag prices only · DAP ₹1,350 / 50 kg · Urea ₹266.50 / 45 kg · MOP ₹1,500 / 50 kg. Bags use the displayed field amounts. Use only the required quantity, retain any surplus.</p>
+<p>Reference · <a href="https://iiss.res.in/old/downloads/stcr%20Crop%20wise%20Recommendations.pdf#page=36" target="_blank" rel="noopener">ICAR-IISS STCR, p. 36</a>. The browser matches printed digits in fixed sample boxes locally. Uploaded photos require manual transcription. The repository's full CPU OCR service is separate. No cloud inference or image uploads.</p></details>
+<footer data-ta="பயிற்சிக்கு மட்டும். வயலில் பயன்படுத்தும் முன் வேளாண் அலுவலரை அணுகவும்.">Demonstration only. Confirm with an agriculture officer before field use.</footer></main>
+<script>/* AgriMate • single demonstration profile. cf. ml/app/soil/{profiles,dose,normalize}.py */
+'use strict';
+function plan(input){
+  const {form,stock}=input;
+  const valid=v=>typeof v==='string'&&/^\d{1,4}(\.\d{1,3})?$/.test(v);
+  if(!form||!['P','P2O5'].includes(form))return {error:'form'};
+  for(const k of ['n','p','k','stock'])if(!valid(input[k]))return {error:k};
+  const n=+input.n,p=+input.p*(form==='P'?1:.4364),k=+input.k;
+  const r=v=>Math.round((v+1e-10)*10)/10;
+  const N=r(196-.29*n),P=r(Math.max(25,94.5-1.28*p)),K=r(175-.42*k);
+  const dap=P/.46;
+  const kg=[dap,Math.max(0,N-dap*.18)/.46,K/.6].map(v=>r(v*.404686));
+  const outside=n<180||n>280?'n':p<16||p>36?'p':k<180||k>280?'k':null;
+  if(outside)return {error:'range',field:outside};
+  if(!input.review)return {error:'review'};
+  const bags=kg.map((v,i)=>Math.ceil(Math.max(0,v-(i?0:Number(stock)))/[50,45,50][i]));
+  const cost=bags[0]*1350+bags[1]*266.5+bags[2]*1500;
+  return {kg,bags,cost,avoided:(Math.ceil(kg[0]/50)-bags[0])*1350,targets:[N,P,K],p:r(p)};
+}
+if(typeof module!=='undefined')module.exports=plan;
+
+// Fixed-layout teaching cards. Match pixels, never look up a result by scenario.
+function drawNumber(ctx,text,x,y){
+  ctx.fillStyle='#16291f';ctx.font='bold 44px monospace';ctx.textBaseline='alphabetic';
+  for(const [i,c] of [...text].entries())ctx.fillText(c,x+32*i,y);
+}
+function ink(ctx,x,y){
+  const rgba=ctx.getImageData(x,y,32,54).data,bits=[];
+  for(let i=0;i<rgba.length;i+=4)bits.push(rgba[i]<145?1:0);
+  return bits;
+}
+function templates(){
+  const c=document.createElement('canvas');c.width=32;c.height=54;
+  const ctx=c.getContext('2d',{willReadFrequently:true});
+  return Array.from('0123456789.',char=>{
+    ctx.fillStyle='white';ctx.fillRect(0,0,32,54);drawNumber(ctx,char,0,42);
+    return {char,bits:ink(ctx,0,0)};
+  });
+}
+function readBox(ctx,x,y,refs){
+  let s='';
+  for(let j=0;j<5;j++){
+    const bits=ink(ctx,x+j*32,y);
+    if(!bits.some(Boolean))break;
+    const scores=refs.map(ref=>({char:ref.char,error:bits.reduce((n,b,i)=>n+(b!==ref.bits[i]),0)})).sort((a,b)=>a.error-b.error);
+    if(scores[0].error>40||scores[1].error-scores[0].error<12)return '';
+    s+=scores[0].char;
+  }
+  return /^\d+(\.\d+)?$/.test(s)?s:'';
+}
+function renderCard(canvas,mode){
+  const ctx=canvas.getContext('2d',{willReadFrequently:true}),refs=templates();
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,720,130);
+  const labels=['N',mode==='unit'?'P / P₂O₅ ?':'P','K'];
+  const entries=['230',mode==='unit'?'47.5':'26','230'];
+  for(let i=0;i<3;i++){
+    const x=i*240+16;
+    ctx.fillStyle='#415d50';ctx.font='bold 24px sans-serif';
+    ctx.fillText(labels[i],x,32);drawNumber(ctx,entries[i],x,99);
+  }
+  if(mode==='smudge'){
+    ctx.fillStyle='#858477';ctx.fillRect(490,48,112,62);
+    ctx.fillStyle='#69695f';for(let j=0;j<7;j++)ctx.fillRect(486+j*2,52+8*j,105,3);
+  }
+  return [16,256,496].map(x=>readBox(ctx,x,57,refs));
+}
+
+const $=id=>document.getElementById(id),fields=['n','p','k','form','stock'];
+let tamil=false,mode='clear',photoURL='',fileError=false;
+const t=(a,b)=>tamil?b:a;
+const money=v=>'₹'+v.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const translate=()=>{
+  document.documentElement.lang=t('en','ta');
+  for(const el of document.querySelectorAll('[data-ta]')){
+    if(!el.dataset.en)el.dataset.en=el.textContent;
+    el.textContent=t(el.dataset.en,el.dataset.ta);
+  }
+  $('lang').textContent=t('தமிழ்','English');
+};
+function network(){
+  $('net').textContent=navigator.onLine?t('Runs locally','உள்ளூரில் இயங்கும்'):t('Offline','இணையமின்றி');
+}
+function render(){
+  network();
+  const photo=mode==='photo';
+  $('source').textContent=photo?t('LOCAL PHOTO','உங்கள் படம்'):t('SYNTHETIC CARD · kg/ha','மாதிரி அட்டை · கிலோ/ஹெக்டேர்');
+  $('reader').textContent=photo?t('Read manually. Your photo stays on this device.','படத்தைப் பார்த்து அளவுகளை உள்ளிடவும்.'):t('Local digit matching · fixed sample layout','மாதிரி அட்டையில் உள்ள இலக்கங்களை ஒப்பிடுதல்');
+  $('tip').textContent=fileError?t('Image unavailable. Choose a JPEG, PNG or WebP under 8 MB.','8 MB க்குக் குறைவான படத்தைத் தேர்வு செய்யவும்.'):
+    photo?t('Type the printed values. Use only this demo profile and kg/ha.','கிலோ/ஹெக்டேர் அளவுகளை மட்டும் உள்ளிடவும்.'):
+    mode==='smudge'?t('K was obscured. Check the practice lab copy → K = 230 kg/ha. Enter it below.','மங்கிய K மதிப்பைச் சரிபார்க்கவும். மாதிரி ஆய்வக நகலில் K = 230 கிலோ/ஹெக்டேர்.'):
+    mode==='unit'?t('The number alone is ambiguous. The lab copy confirms P₂O₅. Select oxide below.','ஆய்வக நகலில் P₂O₅ உள்ளது. ஆக்சைடைத் தேர்வு செய்யவும்.'):
+    t('Compare the suggestions with the card. Confirm all three readings.','மூன்று மதிப்புகளையும் அட்டையுடன் சரிபார்க்கவும்.');
+  const input=Object.fromEntries(fields.map(k=>[k,$(k).value.trim()]));
+  input.review=$('review').checked;
+  const r=plan(input);
+  const errors={
+    form:t('Check the phosphorus form before calculating.','பாஸ்பரஸ் வடிவத்தைத் தேர்வு செய்யவும்.'),
+    range:t('Outside this profile’s tested range. Check the report, units and soil series.','இந்த வகையின் சோதனை வரம்பிற்கு வெளியே உள்ளது. அளவுகளைச் சரிபார்க்கவும்.'),
+    stock:t('Enter valid stock in kg, or 0.','கையிருப்பை கிலோவில் உள்ளிடவும்.'),
+    review:t('Confirm the readings on the card to unlock your shopping list.','பட்டியலைப் பார்க்க அட்டை மதிப்புகளை உறுதி செய்யவும்.')
+  };
+  $('result').hidden=!!r.error||fileError;
+  $('state').textContent=fileError?$('tip').textContent:r.error?(errors[r.error]||t('Check the missing or invalid reading for ','சரிபார்க்க வேண்டிய அளவு ')+r.error.toUpperCase()):'';
+  for(const k of fields)$(k).setAttribute('aria-invalid',String((r.field||r.error)===k));
+  $('eq').textContent='';
+  if(r.error||fileError){for(const k of ['rows','total','math','delta'])$(k).textContent='';return;}
+  $('total').textContent=money(r.cost);
+  $('delta').textContent=r.avoided?money(r.avoided)+t(' less to pay today vs zero stock',' இன்று குறையும் செலவு'):t('Try 5 kg of DAP stock to compare.','5 கிலோ கையிருப்புடன் ஒப்பிடவும்.');
+  const names=['DAP',t('Urea','யூரியா',''),'MOP'];
+  $('rows').innerHTML=names.map((name,i)=>'<tr><td>'+name+'</td><td>'+r.kg[i].toFixed(1)+' kg</td><td>'+r.bags[i]+' × '+[50,45,50][i]+' kg</td><td>'+money(r.bags[i]*[1350,266.5,1500][i])+'</td></tr>').join('');
+  $('math').textContent=t('DAP to buy before rounding up to 50 kg bags','வாங்க வேண்டிய DAP அளவு')+' · '+r.kg[0]+' − '+input.stock+' → '+Math.max(0,r.kg[0]-Number(input.stock)).toFixed(1)+' kg. '+t('Stock changes purchases only.','கையிருப்பு வயலுக்கான அளவை மாற்றாது.');
+  $('eq').textContent='P = '+r.p+' kg/ha. N = 196 − 0.29Nₛ, P₂O₅ = max(25, 94.5 − 1.28Pₛ), K₂O = 175 − 0.42Kₛ → '+r.targets.join(' / ')+' kg/ha. P₂O₅ × 0.4364 → P. DAP supplies 18% N and 46% P₂O₅. Credit its N before calculating urea.';
+}
+function reset(m){
+  mode=m;fileError=false;
+  if(photoURL){URL.revokeObjectURL(photoURL);photoURL='';}
+  $('photo').hidden=true;$('photo').removeAttribute('src');$('card').hidden=m==='photo';
+  $('review').checked=false;$('stock').value='0';
+  if(m!=='photo')$('file').value='';
+  const data=m==='photo'?['','','']:renderCard($('card'),m);
+  ['n','p','k'].forEach((id,i)=>$(id).value=data[i]);
+  $('form').value=m==='unit'||m==='photo'?'':'P';
+  for(const id of ['clear','unit','smudge'])$(id).setAttribute('aria-pressed',String(m===id));
+  render();
+}
+for(const id of ['clear','unit','smudge'])$(id).onclick=()=>reset(id);
+for(const id of fields)$(id).oninput=()=>{if(id!=='stock')$('review').checked=false;render();};
+$('review').onchange=render;
+$('zero').onclick=()=>{$('stock').value='0';render();};
+$('five').onclick=()=>{$('stock').value='5';render();};
+$('lang').onclick=()=>{tamil=!tamil;translate();render();};
+$('file').onchange=()=>{
+  const file=$('file').files[0];if(!file)return;
+  reset('photo');fileError=true;render();
+  if(file.size>8000000||!['image/jpeg','image/webp','image/png'].includes(file.type))return;
+  const img=$('photo'),url=photoURL=URL.createObjectURL(file);
+  img.onload=()=>{if(url===photoURL){fileError=false;img.hidden=false;render();}};
+  img.src=url;
+};
+$('save').onclick=()=>{
+  if($('result').hidden)return;
+  const content=['AgriMate · Thanjavur / CR 1009 / 1 acre',mode,'N / P / K (kg/ha) '+['n','p','k'].map(k=>$(k).value).join(' / ')+' ('+$('form').value+')','DAP stock (kg) '+$('stock').value,$('rows').parentElement.innerText,$('total').textContent,$('math').textContent,$('eq').textContent,document.querySelector('footer').textContent].join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));a.download='AgriMate-plan.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+};
+window.addEventListener('online',network);window.addEventListener('offline',network);
+reset('clear');
+</script></html>

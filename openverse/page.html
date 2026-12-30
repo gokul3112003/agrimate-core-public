@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AgriMate · Rice planner</title>
+<style>/*STYLES*/</style>
+<header><b><svg viewBox="0 0 32 32" width="30" aria-hidden="true"><path fill="#f2c875" d="M16 28Q-1 26 2 8Q18 11 16 28M18 23Q14 4 31 2Q32 19 18 23"/></svg> AgriMate</b><span id="net"></span><button id="lang">தமிழ்</button></header>
+<main>
+<div class="intro"><div><small>THANJAVUR &nbsp; / &nbsp; CR 1009 &nbsp; / &nbsp; 1 ACRE</small>
+<h1 data-ta="ஒரு மூட்டையா, இரண்டா?">One bag or two?</h1>
+<p data-ta="மண் பரிசோதனை முடிவைச் சரிபார்த்து, வீட்டில் உள்ள உரத்தைக் கழித்து வாங்கும் செலவைக் கணக்கிடுங்கள்.">Check a soil report. Count what you already have. See what to buy.</p></div>
+<svg viewBox="0 0 290 95" class="farm" aria-hidden="true"><circle cx="190" cy="38" r="29" fill="#f4bc53"/><path fill="#93ad8c" d="M0 85Q94 4 290 74V95H0"/><path fill="#436f53" d="M0 95Q131 50 290 43V95"/><path fill="#194d3b" d="M0 50Q134 58 240 95H0"/><path d="M19 61L98 95M56 65L159 95M192 76L289 54M225 83L289 70" stroke="#c9d9a2" stroke-width="3"/></svg></div>
+<nav aria-label="Try a report"><button id="clear" data-ta="தெளிவான அட்டை">Clear card</button><button id="smudge" data-ta="மங்கிய அட்டை">Smudged K</button><button id="unit" data-ta="தெரியாத அலகு">Unknown P form</button><label class="upload"><span data-ta="படத்தைத் திற">Open photo</span><input type="file" id="file" accept="image/png,image/jpeg,image/webp"></label></nav>
+<div class="grid"><section><h2 data-ta="01  அளவுகளைச் சரிபார்க்கவும்">01 &nbsp; Check the readings</h2>
+<div class="sheet"><small id="source"></small><canvas width="720" height="130" id="card" aria-label="Soil test values"></canvas><img id="photo" hidden alt="Your report"><div id="reader"></div></div>
+<p class="hint" id="tip"></p>
+<div class="fields"><label>N · kg/ha<input id="n" inputmode="decimal"></label><label>P · kg/ha<input id="p" inputmode="decimal"></label><label>K · kg/ha<input id="k" inputmode="decimal"></label></div>
+<label><span data-ta="அட்டையில் பாஸ்பரஸ் வடிவம்">Phosphorus as printed</span><select id="form"><option value="">— Choose / தேர்வு —</option><option value="P">P · Elemental</option><option value="P2O5">P₂O₅ · Oxide</option></select></label>
+<label class="check"><input type="checkbox" id="review"><span data-ta="மதிப்புகள், அலகுகள், வடிவம் சரிபார்க்கப்பட்டன">I checked the values, units and form.</span></label>
+</section>
+<section><h2 data-ta="02  வாங்க வேண்டிய உரம்">02 &nbsp; Plan the purchase</h2>
+<div class="stock"><label><span data-ta="கையிருப்பு DAP (கிலோ)">DAP in stock (kg)</span><input id="stock" inputmode="decimal" value="0"></label><button id="zero">0 kg</button><button id="five">5 kg</button></div>
+<div id="state" role="status"></div><div id="result" hidden>
+<div class="amount"><small data-ta="மொத்த செலவு மதிப்பீடு">ESTIMATED PURCHASE</small><strong id="total"></strong><div id="delta"></div></div>
+<table><thead><tr><th data-ta="உரம்">Product</th><th data-ta="வயல்">Field</th><th data-ta="வாங்க">Buy</th><th data-ta="விலை">Cost</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="math"></p><button id="save" data-ta="பட்டியலைப் பதிவிறக்கவும்">Download shopping list ↓</button></div></section></div>
+<details><summary data-ta="கணக்கீடும் வரம்புகளும்">Calculation, evidence and limits</summary>
+<p>One teaching profile only · Thanjavur, Adanur black alluvial, kharif, CR 1009, 70 q/ha, 1 acre. Confirm soil series and lab method before use. Enter elemental N and K, and select the P form. Tested ranges in kg/ha are N 180–280, elemental P 16–36 and K 180–280.</p>
+<p id="eq"></p><p>Example bag prices only · DAP ₹1,350 / 50 kg · Urea ₹266.50 / 45 kg · MOP ₹1,500 / 50 kg. Bags use the displayed field amounts. Use only the required quantity, retain any surplus.</p>
+<p>Reference · <a href="https://iiss.res.in/old/downloads/stcr%20Crop%20wise%20Recommendations.pdf#page=36" target="_blank" rel="noopener">ICAR-IISS STCR, p. 36</a>. The browser matches printed digits in fixed sample boxes locally. Uploaded photos require manual transcription. The repository's full CPU OCR service is separate. No cloud inference or image uploads.</p></details>
+<footer data-ta="பயிற்சிக்கு மட்டும். வயலில் பயன்படுத்தும் முன் வேளாண் அலுவலரை அணுகவும்.">Demonstration only. Confirm with an agriculture officer before field use.</footer></main>
+<script>/*CODE*/</script></html>
